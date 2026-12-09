@@ -5,7 +5,10 @@ Home page for Jaghit Labs, a software and cloud studio in Bhuj, Kutch.
 - `index.html`: home page with glass windows, a Dawn/Night switch and Three.js animation
 - `classic.html`: simpler classic page (light and dark theme)
 - `spatial.html`: redirects to the home page (old link)
-- `img/`: project screenshots used on both pages
+- `img/`: project screenshots, and `og.jpg`, the preview image shown when the link is shared
+- `sitemap.xml`: for Google Search Console
+
+The live address (`https://tejas20002.github.io/jaghitlabs/`) appears in the canonical link, the share tags and the business data of both pages, and in `sitemap.xml`. Change it everywhere when the site moves to its own domain.
 
 Both pages are plain HTML, CSS and JavaScript with no build step. Open either file in a browser to view it.
 
