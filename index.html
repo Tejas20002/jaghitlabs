@@ -2,17 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jaghit Labs · Technology for the good of all</title>
 <meta name="description" content="Jaghit Labs is a software and cloud studio in Bhuj, Kutch. We build web apps, digital forms and data systems, and run them safely on the cloud, for NGOs, small businesses and growing teams.">
-<meta name="theme-color" content="#2E3A8C">
+<meta name="theme-color" content="#0E1233">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jaghit Labs · Technology for the good of all">
 <meta property="og:description" content="Web apps, digital forms, cloud and DevOps from Bhuj, Kutch. Built with care for NGOs, small businesses and growing teams.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%232E3A8C' stroke-width='2.6'/%3E%3Cpath d='M6 20h20' stroke='%232E3A8C' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M10 20a6 6 0 0 1 12 0z' fill='%23E8901C'/%3E%3Cpath d='M16 8.5v2.2M9.6 12l1.5 1.5M22.4 12l-1.5 1.5' stroke='%23E8901C' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var r = document.documentElement, e;
+  try { e = localStorage.getItem('jl.env'); } catch (_) {}
+  if (e !== 'night' && e !== 'dawn') e = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'dawn';
+  r.setAttribute('data-env', e);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) r.classList.add('js');
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,198 +38,311 @@
 }
 </script>
 <style>
+/* ---------- Environment tokens ---------- */
 :root{
-  --bg:#FBF8F2; --bg-2:#F3EEE3; --card:#FFFFFF; --ink:#1C1B22; --ink-2:#4B4958; --line:#E5DED0;
-  --brand:#2E3A8C; --brand-ink:#FFFFFF; --brand-soft:#E8EAF7;
-  --accent:#E8901C; --accent-ink:#9A5600; --accent-soft:#FCEAD0;
-  --shadow:0 1px 2px rgba(28,27,34,.05),0 12px 32px -12px rgba(28,27,34,.14);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#12131C; --bg-2:#171925; --card:#1D1F2E; --ink:#EDEBF3; --ink-2:#AAA8BA; --line:#2C2F45;
-    --brand:#9AA6FF; --brand-ink:#12131C; --brand-soft:#232849;
-    --accent:#F2A63A; --accent-ink:#F5B65A; --accent-soft:#36281A;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#12131C; --bg-2:#171925; --card:#1D1F2E; --ink:#EDEBF3; --ink-2:#AAA8BA; --line:#2C2F45;
-  --brand:#9AA6FF; --brand-ink:#12131C; --brand-soft:#232849;
-  --accent:#F2A63A; --accent-ink:#F5B65A; --accent-soft:#36281A;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);
+  --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:dark;
+  --ink:#F4F4FA; --ink-2:rgba(228,228,245,.74); --ink-3:rgba(228,228,245,.48);
+  --mat:rgba(20,22,50,.44); --mat-hi:rgba(255,255,255,.11); --mat-lo:rgba(255,255,255,.025);
+  --stroke-hi:rgba(255,255,255,.5); --stroke-lo:rgba(255,255,255,.07);
+  --spec:rgba(255,255,255,.15);
+  --shadow:0 40px 80px -30px rgba(0,0,0,.65),0 14px 30px -14px rgba(0,0,0,.45);
+  --brand:#AAB4FF; --accent:#FFB454; --ok:#34D399;
+  --btn-bg:#FFFFFF; --btn-ink:#15163A;
+  --field:rgba(255,255,255,.06); --field-b:rgba(255,255,255,.16);
+  --chip:rgba(255,255,255,.08); --chip-b:rgba(255,255,255,.12);
+  --h-grad:linear-gradient(180deg,#FFFFFF 30%,rgba(255,255,255,.6));
+  --em-grad:linear-gradient(90deg,#FFD08A,#FFA94D 45%,#FF8F6B);
+  --body-bg:#0B0D24;
+  --sky:linear-gradient(180deg,#05061A 0%,#0C1036 34%,#1E1D55 58%,#47285A 78%,#7C3B2E 100%);
+  --sun-a:#FFD08A; --sun-b:rgba(242,140,40,.75); --sun-o:.75;
+  --dune-1:rgba(8,8,26,.55); --dune-2:rgba(6,6,20,.88);
+  --stars:.75; --orb-o:.5;
+  --scr:#121433; --scr-2:rgba(255,255,255,.055); --scr-line:rgba(255,255,255,.1);
+}
+:root[data-env="dawn"]{
+  color-scheme:light;
+  --ink:#16173A; --ink-2:rgba(22,23,58,.72); --ink-3:rgba(22,23,58,.46);
+  --mat:rgba(255,255,255,.46); --mat-hi:rgba(255,255,255,.6); --mat-lo:rgba(255,255,255,.18);
+  --stroke-hi:rgba(255,255,255,.98); --stroke-lo:rgba(255,255,255,.4);
+  --spec:rgba(255,255,255,.65);
+  --shadow:0 40px 80px -34px rgba(70,50,120,.38),0 14px 30px -16px rgba(70,50,120,.22);
+  --brand:#2E3A8C; --accent:#B05A00; --ok:#059669;
+  --btn-bg:#22297A; --btn-ink:#FFFFFF;
+  --field:rgba(255,255,255,.62); --field-b:rgba(255,255,255,.95);
+  --chip:rgba(255,255,255,.55); --chip-b:rgba(255,255,255,.9);
+  --h-grad:linear-gradient(180deg,#16173A 40%,#3D4085);
+  --em-grad:linear-gradient(90deg,#2E3A8C,#8A3FA0 50%,#D9731A);
+  --body-bg:#EADCF5;
+  --sky:linear-gradient(180deg,#C9D3FF 0%,#E3D9F7 32%,#F6DCE6 58%,#FFE0C4 80%,#FFEBC9 100%);
+  --sun-a:#FFF3D6; --sun-b:rgba(255,176,90,.7); --sun-o:.9;
+  --dune-1:rgba(255,255,255,.42); --dune-2:rgba(255,255,255,.72);
+  --stars:0; --orb-o:.38;
+  --scr:#FFFFFF; --scr-2:rgba(22,23,58,.045); --scr-line:rgba(22,23,58,.09);
 }
 
+/* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--body-bg);color:var(--ink);font:400 16px/1.6 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:96px}
+@media (max-width:859px){body{padding-bottom:104px}}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;letter-spacing:-.012em;margin:0}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.08}
 p{margin:0}
-:focus-visible{outline:2.5px solid var(--brand);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:var(--brand-ink);padding:8px 14px;border-radius:8px;z-index:100}
+ul{margin:0}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--btn-bg);color:var(--btn-ink);padding:8px 14px;border-radius:999px}
 .skip:focus{left:16px}
-
-.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
 @media (min-width:720px){.wrap{padding:0 28px}}
-section{padding:72px 0}
-@media (min-width:900px){section{padding:96px 0}}
-.alt{background:var(--bg-2)}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:14px}
-.sec-head{max-width:720px;margin-bottom:44px}
-.sec-head h2{font-size:clamp(1.85rem,3.6vw,2.6rem)}
-.sec-head p{margin-top:14px;color:var(--ink-2);font-size:1.08rem}
+section{padding:56px 0}
+@media (min-width:900px){section{padding:84px 0}}
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font:600 .96rem/1.2 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background-color .15s ease,border-color .15s ease,filter .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--brand);color:var(--brand-ink)}
-.btn-primary:hover{filter:brightness(1.1)}
-.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--brand)}
+/* ---------- Immersive environment ---------- */
+.env{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;--px:0px;--py:0px;--rise:0vh}
+.env .sky{position:absolute;inset:0;background:var(--sky);transition:opacity .6s}
+.env .stars{position:absolute;inset:0 0 35% 0;opacity:var(--stars);transition:opacity .8s;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent 60%),radial-gradient(1px 1px at 68% 9%,#fff,transparent 60%),
+    radial-gradient(1.4px 1.4px at 38% 32%,#fff,transparent 60%),radial-gradient(1px 1px at 84% 28%,#fff,transparent 60%),
+    radial-gradient(1px 1px at 22% 52%,rgba(255,255,255,.8),transparent 60%),radial-gradient(1.3px 1.3px at 56% 46%,#fff,transparent 60%),
+    radial-gradient(1px 1px at 92% 58%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1px 1px at 6% 76%,rgba(255,255,255,.7),transparent 60%);
+  background-size:520px 420px;
+  -webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent);
+  transform:translate3d(calc(var(--px)*.3),calc(var(--py)*.3),0)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--orb-o);transition:opacity .8s}
+.o1{width:44vmax;height:44vmax;left:-12vmax;top:-14vmax;background:#4B57E0;animation:drift1 28s ease-in-out infinite alternate}
+.o2{width:36vmax;height:36vmax;right:-10vmax;top:18vh;background:#F29A2E;animation:drift2 34s ease-in-out infinite alternate}
+.o3{width:30vmax;height:30vmax;left:8vw;bottom:-8vmax;background:#2BB3A3;opacity:calc(var(--orb-o)*.7);animation:drift1 40s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{translate:6vw 5vh}}
+@keyframes drift2{to{translate:-7vw -4vh}}
+.orbs{position:absolute;inset:0;transform:translate3d(var(--px),var(--py),0)}
+.sun{position:absolute;left:50%;bottom:-24vmin;width:70vmin;height:70vmin;margin-left:-35vmin;border-radius:50%;opacity:var(--sun-o);
+  background:radial-gradient(circle,var(--sun-a) 0%,var(--sun-b) 32%,rgba(242,140,40,0) 68%);
+  transform:translate3d(calc(var(--px)*.5),calc(var(--rise)*-1 + var(--py)*.5),0)}
+.dunes{position:absolute;left:0;right:0;bottom:0;width:100%;height:30vh;transform:translate3d(calc(var(--px)*.8),0,0) scale(1.06)}
+.dunes .d1{fill:var(--dune-1)} .dunes .d2{fill:var(--dune-2)}
+.env .gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+:root.webgl .env .gl{opacity:1}
+:root.webgl .env .stars,:root.webgl .env .dunes{opacity:0;transition:opacity 1.2s ease}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Glass material ---------- */
+.glass{position:relative;isolation:isolate;
+  background:linear-gradient(150deg,var(--mat-hi),var(--mat-lo) 60%),var(--mat);
+  -webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);
+  border-radius:28px;box-shadow:var(--shadow)}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(150deg,var(--stroke-hi),var(--stroke-lo) 36%,var(--stroke-lo) 64%,var(--stroke-hi));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),var(--spec),transparent 45%)}
+@media (max-width:719px){.glass{-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--body-bg)}}
+
+/* Spatial windows: tilt + lift */
+.stage{perspective:1500px}
+.win{--rx:0deg;--ry:0deg;--base-ry:0deg;--tz:0px;--base-tz:0px;
+  transform:translateZ(calc(var(--base-tz) + var(--tz))) rotateX(var(--rx)) rotateY(calc(var(--base-ry) + var(--ry)));
+  transition:transform .45s var(--ease),opacity .9s var(--ease),translate .9s var(--ease),scale .9s var(--ease),box-shadow .4s ease}
+.win:hover{--tz:22px}
+.win:hover::after{opacity:1}
+.grab{width:54px;height:5px;border-radius:99px;background:var(--ink-3);opacity:.55;margin:12px auto 0}
+
+/* Reveal: windows drift forward from depth */
+.js .rv{opacity:0;translate:0 34px;scale:.94}
+.js .rv.in{opacity:1;translate:0 0;scale:1}
+.rv{transition:opacity .9s var(--ease),translate .9s var(--ease),scale .9s var(--ease)}
+.win.rv{transition:transform .45s var(--ease),opacity .9s var(--ease),translate .9s var(--ease),scale .9s var(--ease),box-shadow .4s ease}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font:600 .97rem/1.2 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s ease,background-color .25s ease}
+.btn:hover{transform:scale(1.04)}
+.btn:active{transform:scale(.98)}
 .btn svg{width:18px;height:18px}
+.btn-primary{background:var(--btn-bg);color:var(--btn-ink);box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
+.btn-primary:hover{box-shadow:0 0 0 6px color-mix(in srgb,var(--btn-bg) 18%,transparent),0 14px 34px -10px rgba(0,0,0,.5)}
+.btn-glass{background:var(--chip);border:1px solid var(--chip-b);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.btn-glass:hover{background:color-mix(in srgb,var(--chip) 100%,rgba(255,255,255,.08))}
 
-/* Header */
-header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.28rem;letter-spacing:-.01em;color:var(--ink)}
-.brand svg{width:34px;height:34px;color:var(--brand);flex:none}
-.logo-sun{fill:var(--accent)}
-.logo-ray{stroke:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:28px}
-.nav-links a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:.95rem}
-.nav-links a:hover{color:var(--ink)}
-.nav-links .btn{color:var(--brand-ink);padding:10px 18px}
-.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;align-items:center;justify-content:center;color:var(--ink);cursor:pointer}
-.menu-btn svg{width:22px;height:22px}
-@media (max-width:860px){
-  .menu-btn{display:inline-flex}
-  .nav-links{display:none;position:absolute;left:0;right:0;top:66px;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 18px;box-shadow:var(--shadow)}
-  .nav-links.open{display:flex}
-  .nav-links a{padding:12px 4px;font-size:1.02rem;border-bottom:1px solid var(--line)}
-  .nav-links .btn{margin-top:14px;border-bottom:0}
+/* ---------- Ornaments (floating nav) ---------- */
+.orn-top{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;width:min(1144px,calc(100% - 24px));height:62px;display:flex;align-items:center;gap:6px;padding:0 9px 0 18px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.1rem;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+.brand svg{width:32px;height:32px;color:var(--ink);flex:none}
+.logo-sun{fill:var(--accent)} .logo-ray{stroke:var(--accent)}
+.orn-links{display:flex;gap:2px}
+.orn-links a{padding:9px 14px;border-radius:999px;text-decoration:none;font-size:.93rem;font-weight:500;color:var(--ink-2);transition:background-color .2s,color .2s}
+.orn-links a:hover,.orn-links a.on{background:var(--chip);color:var(--ink)}
+.env-btn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--chip-b);background:var(--chip);color:var(--ink);font:600 .86rem/1 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;cursor:pointer;transition:transform .2s var(--ease)}
+.env-btn:hover{transform:scale(1.05)}
+.env-btn svg{width:18px;height:18px}
+.env-btn .moon{display:none}
+:root[data-env="night"] .env-btn .sunic{display:none}
+:root[data-env="night"] .env-btn .moon{display:block}
+.orn-top .btn{padding:12px 18px;height:44px}
+@media (max-width:859px){.orn-links{display:none}}
+.orn-links a,.orn-top .btn{white-space:nowrap}
+@media (max-width:1099px){.orn-links a[href="#work"]{display:none}}
+@media (max-width:479px){.orn-top .btn{display:none}.env-btn .lbl{display:none}.env-btn{width:44px;padding:0;justify-content:center}}
+
+.orn-bot{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:60;display:none;gap:2px;padding:6px;border-radius:999px}
+.orn-bot a{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;padding:7px 9px 6px;border-radius:999px;text-decoration:none;color:var(--ink-2);font-size:10.5px;font-weight:600;transition:background-color .2s,color .2s}
+.orn-bot a svg{width:20px;height:20px}
+.orn-bot a.on{background:var(--chip);color:var(--ink)}
+@media (max-width:859px){.orn-bot{display:flex}}
+
+/* ---------- Section heads ---------- */
+.head{max-width:760px;margin-bottom:36px}
+.cap{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:var(--chip);border:1px solid var(--chip-b);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.cap i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.head h2{margin-top:18px;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.04em;background:var(--h-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.head p{margin-top:14px;color:var(--ink-2);font-size:1.1rem}
+
+/* ---------- Hero ---------- */
+.hero{padding-top:28px}
+.hero-stage{display:grid;gap:18px}
+@media (min-width:980px){.hero-stage{grid-template-columns:1.32fr .78fr;align-items:center}}
+.slot{perspective:1600px}
+.hero-main{padding:clamp(26px,4.4vw,60px);border-radius:40px}
+@media (min-width:980px){.hero-main{padding-right:110px}}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--chip-b);font-size:.86rem;font-weight:500;color:var(--ink-2)}
+.status .dot{position:relative;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.status .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ok);opacity:0;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+.hero h1{margin-top:22px;font-size:clamp(2.7rem,7vw,5.4rem);line-height:1;letter-spacing:-.05em;background:var(--h-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.hero h1 em{font-style:normal;background:var(--em-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:20px;font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--ink-2);max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meaning{padding:30px;border-radius:34px}
+@media (min-width:980px){
+  .slot-meaning{margin-left:-80px;position:relative;z-index:2}
+  .hero-meaning{--base-ry:-14deg;--base-tz:40px}
 }
-
-/* Hero */
-.hero{position:relative;padding:64px 0 56px;overflow:hidden;
-  background:
-    radial-gradient(640px circle at 88% 0%,var(--accent-soft),transparent 62%),
-    radial-gradient(560px circle at 0% 100%,var(--brand-soft),transparent 60%)}
-@media (min-width:900px){.hero{padding:96px 0 80px}}
-.hero-grid{display:grid;gap:44px;align-items:center}
-@media (min-width:900px){.hero-grid{grid-template-columns:1.2fr .8fr;gap:56px}}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.86rem;color:var(--ink-2);margin-bottom:22px}
-.pill b{display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:2px 10px;font-weight:600;font-size:.78rem}
-.hero h1{font-size:clamp(2.4rem,6vw,4.1rem)}
-.hero h1 em{font-style:italic;color:var(--brand)}
-.hero .lead{margin-top:20px;font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink-2);max-width:58ch}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-
-.meaning{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow);position:relative}
-.meaning::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--brand),var(--accent))}
-.meaning .script{font-family:"Noto Sans Gujarati","Gujarati Sangam MN","Shruti",sans-serif;font-size:clamp(2.6rem,5vw,3.3rem);line-height:1.2;color:var(--brand);font-weight:600}
-.meaning .script-2{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",sans-serif;font-size:1.25rem;color:var(--ink-2);margin-top:2px}
-.meaning .pron{margin-top:14px;font-size:.92rem;color:var(--ink-2)}
-.meaning .pron i{font-style:normal;font-weight:600;color:var(--ink)}
-.meaning .def{margin-top:6px;font-family:Fraunces,Georgia,serif;font-size:1.22rem;line-height:1.4}
-.meaning hr{border:0;border-top:1px dashed var(--line);margin:20px 0}
-.meaning .promise{color:var(--ink-2);font-size:.98rem}
-.facts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
-.facts li{display:flex;align-items:center;gap:10px;font-size:.93rem;font-weight:500}
+.globe-wrap{position:relative;height:210px;margin:-12px -12px 6px}
+.globe-wrap::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6C76E8,#1B1F5E 72%);box-shadow:0 0 60px rgba(124,140,255,.45);transition:opacity .8s ease}
+.globe-wrap.ready::before{opacity:0}
+.globe{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s ease}
+.globe-wrap.ready .globe{opacity:1}
+.globe.grabbing{cursor:grabbing}
+.globe-hint{position:absolute;right:12px;bottom:4px;font-size:.72rem;font-weight:500;color:var(--ink-3);pointer-events:none;opacity:0;transition:opacity .8s ease}
+.globe-wrap.ready .globe-hint{opacity:1}
+.script-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.script{font-family:"Noto Sans Gujarati","Gujarati Sangam MN","Shruti",sans-serif;font-size:clamp(2.3rem,4.2vw,2.9rem);line-height:1.2;font-weight:700;background:var(--em-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.script-2{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",sans-serif;font-size:1.2rem;color:var(--ink-2)}
+.pron{margin-top:14px;font-size:.92rem;color:var(--ink-2)}
+.pron b{color:var(--ink)}
+.def{margin-top:6px;font-size:1.16rem;font-weight:600;letter-spacing:-.015em;line-height:1.4}
+.sep{height:1px;margin:20px 0;background:linear-gradient(90deg,transparent,var(--stroke-hi),transparent);opacity:.5}
+.promise-line{color:var(--ink-2);font-size:.97rem}
+.facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.facts li{display:flex;gap:10px;align-items:center;font-size:.93rem;font-weight:500}
 .facts svg{width:18px;height:18px;color:var(--accent);flex:none}
 
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
-@media (min-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:72px}}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.stat strong{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--brand);line-height:1.1}
-.stat span{display:block;margin-top:6px;font-size:.9rem;color:var(--ink-2);line-height:1.45}
+.floaters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+@media (min-width:980px){.floaters{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;gap:16px}}
+.float{padding:18px 20px;border-radius:26px;animation:bob 7s ease-in-out infinite}
+.float:nth-child(2){animation-delay:-1.7s}.float:nth-child(3){animation-delay:-3.4s}.float:nth-child(4){animation-delay:-5.1s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.float strong{display:block;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.04em;line-height:1.1;background:var(--h-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.float span{display:block;margin-top:6px;font-size:.88rem;color:var(--ink-2);line-height:1.45}
 
-/* Cards */
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
-.card:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));box-shadow:var(--shadow);transform:translateY(-2px)}
-.ico{width:46px;height:46px;border-radius:13px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-.ico svg{width:24px;height:24px}
-.card h3{font-size:1.3rem}
-.card p{margin-top:10px;color:var(--ink-2);font-size:.98rem}
+/* ---------- Cards ---------- */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{padding:28px;border-radius:32px}
+.card h3{margin-top:20px;font-size:1.3rem;font-weight:650;letter-spacing:-.025em}
+.card p{margin-top:9px;color:var(--ink-2);font-size:.98rem}
+.appi{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.6),transparent 46%),linear-gradient(160deg,var(--c1),var(--c2));
+  box-shadow:0 12px 26px -10px var(--c2),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -3px 8px rgba(0,0,0,.22)}
+.appi svg{width:26px;height:26px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding:0;list-style:none}
-.tags li{font-size:.78rem;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:var(--ink-2)}
-.alt .tags li{background:var(--bg)}
+.tags li{font-size:.78rem;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--chip);border:1px solid var(--chip-b);color:var(--ink-2)}
 
-/* Audience */
-.aud{display:grid;gap:18px}
-@media (min-width:900px){.aud{grid-template-columns:repeat(3,1fr)}}
-.aud .card{border-top:4px solid var(--accent)}
-.aud .card:nth-child(2){border-top-color:var(--brand)}
-.aud .card:nth-child(3){border-top-color:color-mix(in srgb,var(--brand) 50%,var(--accent))}
-.aud ul{margin:14px 0 0;padding-left:18px;color:var(--ink-2);font-size:.95rem}
-.aud li{margin-top:4px}
-.aud .note{margin-top:16px;display:inline-block;font-size:.84rem;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);padding:5px 12px;border-radius:999px}
+/* Curved arrangement */
+.arc{display:grid;gap:18px}
+.arc ul{margin:14px 0 0;padding-left:18px;color:var(--ink-2);font-size:.95rem}
+.arc li{margin-top:5px}
+.badge{display:inline-block;margin-top:16px;font-size:.82rem;font-weight:600;padding:6px 13px;border-radius:999px;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+@media (min-width:1000px){
+  .arc{grid-template-columns:repeat(3,1fr);gap:28px}
+  .arc>:nth-child(1){--base-ry:18deg;transform-origin:right center}
+  .arc>:nth-child(2){--base-tz:50px}
+  .arc>:nth-child(3){--base-ry:-18deg;transform-origin:left center}
+}
 
 /* Process */
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
-@media (min-width:980px){.steps{grid-template-columns:repeat(5,1fr);gap:18px}}
-.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;counter-increment:s}
-.step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font:600 1rem/1 Inter,sans-serif;margin-bottom:16px}
-.step h3{font-size:1.18rem}
-.step p{margin-top:8px;font-size:.94rem;color:var(--ink-2)}
-@media (min-width:980px){
-  .step:not(:last-child)::after{content:"";position:absolute;top:43px;right:-19px;width:20px;height:2px;background:var(--line)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:47px;top:24px;bottom:24px;width:2px;background:linear-gradient(180deg,transparent,var(--accent),var(--brand),transparent);box-shadow:0 0 14px var(--accent);opacity:.8}
+.step{counter-increment:s;padding:20px 22px;border-radius:28px;display:flex;gap:18px;align-items:flex-start}
+.num{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.05rem;
+  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.6),transparent 46%),linear-gradient(160deg,#FFB454,#D9651A);
+  box-shadow:0 0 0 6px color-mix(in srgb,#FFB454 16%,transparent),0 10px 24px -8px #D9651A}
+.num::before{content:counter(s)}
+.step h3{font-size:1.18rem;font-weight:650;letter-spacing:-.02em;margin-top:2px}
+.step p{margin-top:6px;font-size:.94rem;color:var(--ink-2)}
+@media (min-width:1000px){
+  .steps{grid-template-columns:repeat(5,1fr);gap:16px}
+  .steps::before{left:4%;right:4%;top:49px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--brand),transparent)}
+  .step{flex-direction:column;padding:24px 22px}
 }
-.pay-note{margin-top:26px;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;color:var(--ink-2);font-size:.95rem}
-.pay-note svg{width:22px;height:22px;color:var(--accent);flex:none;margin-top:1px}
-.pay-note b{color:var(--ink)}
+.pay{margin-top:18px;display:flex;gap:14px;align-items:center;padding:16px 22px;border-radius:999px;color:var(--ink-2);font-size:.96rem}
+.pay svg{width:24px;height:24px;color:var(--accent);flex:none}
+.pay b{color:var(--ink)}
+@media (max-width:719px){.pay{border-radius:24px;align-items:flex-start}}
 
-/* Work */
-.work .card h3{font-size:1.2rem}
-.work .kind{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+/* Experience */
+.kind{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.work .card h3{margin-top:16px;font-size:1.22rem}
 .g4{grid-template-columns:1fr}
 @media (min-width:640px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.g4 .card{padding:24px}
+.g3{grid-template-columns:1fr}
+@media (min-width:640px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g3>:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:980px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g3>:last-child:nth-child(odd){grid-column:auto}}
+.g3 .card{padding:26px}
 
 /* Projects */
-.projects{--scr:var(--card);--scr-2:color-mix(in srgb,var(--ink) 4%,transparent);--scr-line:var(--line);--ink-3:color-mix(in srgb,var(--ink-2) 72%,transparent);--ok:#059669}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .projects{--ok:#34D399}}
-:root[data-theme="dark"] .projects{--ok:#34D399}
-.projects .kind{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
-.feats{display:grid;gap:22px}
-.feat{display:grid;gap:4px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
-@media (min-width:900px){
-  .feat{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:8px;align-items:center}
-  .feat.flip{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.feats{display:grid;gap:24px}
+.feat{display:grid;gap:6px;padding:12px;border-radius:38px}
+@media (min-width:980px){
+  .feat{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:10px;align-items:center}
+  .feat.flip{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
   .feat.flip .vis{order:2}
 }
-.vis{position:relative;aspect-ratio:16/11;border-radius:18px;overflow:hidden;container-type:inline-size;
-  background:radial-gradient(110% 90% at 10% 0%,var(--brand-soft),transparent 62%),radial-gradient(90% 80% at 100% 100%,var(--accent-soft),transparent 62%),var(--bg-2)}
-.shot{position:absolute;margin:0;border-radius:10px;overflow:hidden;background:var(--scr);box-shadow:0 26px 50px -24px rgba(20,18,40,.5),0 0 0 1px var(--scr-line)}
+.vis{position:relative;aspect-ratio:16/11;border-radius:28px;overflow:hidden;container-type:inline-size;
+  background:radial-gradient(110% 90% at 10% 0%,color-mix(in srgb,var(--brand) 34%,transparent),transparent 62%),radial-gradient(90% 80% at 100% 100%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 62%),var(--scr-2)}
+.shot{position:absolute;margin:0;border-radius:12px;overflow:hidden;background:var(--scr);
+  box-shadow:0 34px 60px -26px rgba(0,0,0,.6),0 0 0 1px var(--scr-line);transition:translate .6s var(--ease)}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .bar{display:flex;align-items:center;gap:5px;height:22px;padding:0 9px;background:var(--scr);border-bottom:1px solid var(--scr-line)}
 .bar i{width:7px;height:7px;border-radius:50%;background:#FF5F57}
 .bar i+i{background:#FEBC2E}.bar i+i+i{background:#28C840}
 .bar span{flex:1;margin-right:26px;text-align:center;font-size:10px;font-weight:500;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s1{left:5%;top:7%;width:76%}
-.s2{right:4%;bottom:7%;width:55%}
+.s2{right:4%;bottom:7%;width:55%;animation:bob 8s ease-in-out infinite}
+.feat:hover .s1{translate:-4px -4px}
+.feat:hover .s2{translate:6px -6px}
 .feat-txt{padding:16px 14px 18px}
-@media (min-width:900px){.feat-txt{padding:22px 28px 22px 20px}.flip .feat-txt{padding:22px 20px 22px 28px}}
+@media (min-width:980px){.feat-txt{padding:24px 30px 24px 22px}.flip .feat-txt{padding:24px 22px 24px 30px}}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.state{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;color:var(--ink-2);padding:3px 10px 3px 9px;border-radius:999px;border:1px solid var(--line)}
-.state i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.feat-txt h3{margin-top:14px;font-size:clamp(1.45rem,2.4vw,1.85rem)}
+.state{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;color:var(--ink-2);padding:4px 11px 4px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--chip-b)}
+.state i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.feat-txt h3{margin-top:14px;font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:700;letter-spacing:-.035em}
 .feat-txt>p{margin-top:10px;color:var(--ink-2)}
 .points{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
 .points li{display:flex;gap:10px;font-size:.95rem;color:var(--ink-2);line-height:1.5}
 .points svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--ok)}
 .points b{color:var(--ink);font-weight:600}
-.feat-txt .tags{margin-bottom:0}
 .feat-txt .btn{margin-top:20px}
-.more{margin-top:22px}
-.more .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.more .ico{margin-bottom:0}
-.more .card h3{font-size:1.2rem}
-.card-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.92rem;font-weight:600;color:var(--brand);text-decoration:none}
+.more{margin-top:24px}
+.more .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.more .appi{width:52px;height:52px}
+.more .appi svg{width:23px;height:23px}
+.more .card h3{margin-top:18px;font-size:1.18rem}
+.card-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.92rem;font-weight:600;color:var(--ink);text-decoration:none}
 .card-link svg{width:16px;height:16px}
 .card-link:hover{text-decoration:underline}
 .gh-more{margin-top:26px;text-align:center}
@@ -236,11 +358,14 @@ header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--b
 .d-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
 .d-tiles div{padding:.75em .85em;border-radius:.8em;background:var(--scr-2);border:1px solid var(--scr-line);min-width:0}
 .d-tiles small{display:block;font-size:.85em;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.d-tiles strong{display:block;font:700 1.55em/1.25 Inter,system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.d-tiles strong{display:block;font-size:1.55em;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
 .d-tiles em{display:block;font-style:normal;font-size:.8em;color:var(--ok);white-space:nowrap}
 .d-chart{display:flex;align-items:flex-end;gap:3.5%;padding:.9em 1em 0;border-radius:.8em;background:var(--scr-2);border:1px solid var(--scr-line);min-height:0}
-.d-chart i{flex:1;height:var(--h);border-radius:.3em .3em 0 0;background:linear-gradient(180deg,var(--brand),color-mix(in srgb,var(--brand) 25%,transparent))}
-.d-chart i.hi{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
+.d-chart i{flex:1;height:var(--h);border-radius:.3em .3em 0 0;transform-origin:bottom;
+  background:linear-gradient(180deg,var(--brand),color-mix(in srgb,var(--brand) 25%,transparent))}
+.d-chart i.hi{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 25%,transparent));box-shadow:0 0 1.2em color-mix(in srgb,var(--accent) 60%,transparent)}
+.js .feat .d-chart i{transform:scaleY(0);transition:transform 1s var(--ease) calc(.35s + var(--i) * 45ms)}
+.js .feat.in .d-chart i{transform:none}
 .d-rows{list-style:none;padding:0;margin:0;display:grid;gap:.5em}
 .d-rows li{display:flex;align-items:center;gap:.7em;font-size:.95em;color:var(--ink-2);white-space:nowrap;overflow:hidden}
 .d-rows i{flex:none;width:.65em;height:.65em;border-radius:50%;background:#34D399}
@@ -248,74 +373,107 @@ header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--b
 .d-rows span{margin-left:auto;color:var(--ink-3)}
 .demo{position:absolute;top:2.9em;right:1em;font-size:.8em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
 .toast{position:absolute;right:3.5%;bottom:6%;display:flex;align-items:center;gap:1em;padding:1em 1.3em 1em 1em;border-radius:1.2em;
-  font-size:clamp(7px,1.6cqw,11px);background:var(--scr);box-shadow:0 22px 44px -20px rgba(20,18,40,.5),0 0 0 1px var(--scr-line)}
+  font-size:clamp(7px,1.6cqw,11px);background:var(--scr);box-shadow:0 26px 50px -20px rgba(0,0,0,.6),0 0 0 1px var(--scr-line);animation:bob 8s ease-in-out infinite;transition:translate .6s var(--ease)}
 .t-ico{flex:none;width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(160deg,#FFB454,#D9651A)}
 .toast b{display:block;font-size:1.15em;color:var(--ink)}
 .toast small{display:block;margin-top:.15em;font-size:.95em;color:var(--ink-3)}
-.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;padding:0;list-style:none}
-.stack li{font-size:.86rem;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-.stack-label{margin-top:44px;font-size:.84rem;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.1em}
+.feat:hover .toast{translate:4px -6px}
+.marquee{margin-top:40px}
+.marquee .label{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.track{list-style:none;padding:4px 0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.track li{padding:9px 17px;border-radius:999px;background:var(--chip);border:1px solid var(--chip-b);font-size:.9rem;font-weight:500;white-space:nowrap}
+.marquee.run .viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee.run .track{flex-wrap:nowrap;gap:0;width:max-content;animation:marq 48s linear infinite}
+.marquee.run .track li{margin-right:10px}
+.marquee.run:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
 
-/* Founder */
-.founder{display:grid;gap:36px;align-items:start}
-@media (min-width:900px){.founder{grid-template-columns:300px 1fr;gap:56px}}
-.avatar{width:180px;height:180px;border-radius:50%;background:linear-gradient(140deg,var(--brand),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font:600 3.6rem/1 Fraunces,Georgia,serif;box-shadow:var(--shadow);overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.founder-name{margin-top:20px;font-family:Fraunces,Georgia,serif;font-size:1.4rem;font-weight:600}
-.founder-role{color:var(--ink-2);font-size:.95rem}
-.founder-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.founder-links .btn{padding:9px 16px;font-size:.9rem}
-.founder-text h2{font-size:clamp(1.7rem,3.2vw,2.3rem)}
-.founder-text p{margin-top:16px;color:var(--ink-2);font-size:1.05rem}
-.founder-text p.big{font-family:Fraunces,Georgia,serif;color:var(--ink);font-size:1.3rem;line-height:1.45}
-.creds{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+/* About */
+.about{padding:clamp(24px,4.4vw,52px);border-radius:40px;display:grid;gap:32px}
+@media (min-width:900px){.about{grid-template-columns:270px 1fr;gap:52px}}
+.persona{position:relative;width:170px;height:170px;border-radius:50%;padding:4px}
+.persona::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#7C8CFF,#FFB454,#FF8F6B,#2BB3A3,#7C8CFF);animation:spin 14s linear infinite;filter:saturate(1.2)}
+.persona::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,84,.35),transparent 70%);z-index:-1}
+.persona span{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 25%,#5560D6,#1B1F5E);color:#fff;font-size:3.5rem;font-weight:700;letter-spacing:-.05em}
+.persona img{width:100%;height:100%;object-fit:cover}
+@keyframes spin{to{transform:rotate(1turn)}}
+.who{margin-top:20px;font-size:1.32rem;font-weight:700;letter-spacing:-.025em}
+.role{color:var(--ink-2);font-size:.95rem}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links .btn{padding:10px 18px;font-size:.9rem}
+.about h2{margin-top:16px;font-size:clamp(1.9rem,3.8vw,2.8rem);letter-spacing:-.04em;background:var(--h-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.about .big{margin-top:16px;font-size:1.28rem;font-weight:600;letter-spacing:-.02em;line-height:1.45}
+.about .txt{margin-top:14px;color:var(--ink-2);font-size:1.04rem}
+.creds{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 @media (min-width:640px){.creds{grid-template-columns:1fr 1fr}}
-.creds li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.94rem}
-.creds svg{width:20px;height:20px;color:var(--brand);flex:none;margin-top:2px}
+.creds li{display:flex;gap:11px;align-items:flex-start;padding:14px 16px;border-radius:20px;background:var(--chip);border:1px solid var(--chip-b);font-size:.93rem}
+.creds svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:2px}
+.creds span{color:var(--ink-2)} .creds b{color:var(--ink)}
 
 /* Promise */
-.promise-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
-.promise-grid .card{padding:24px}
-.promise-grid .num{font-family:Fraunces,Georgia,serif;font-size:1rem;font-weight:600;color:var(--accent-ink)}
-.promise-grid h3{font-size:1.2rem;margin-top:6px}
+.promise-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.promise-grid .card{padding:26px}
+.pn{font-size:.95rem;font-weight:700;background:var(--em-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.promise-grid h3{margin-top:8px}
 
 /* Contact */
-.contact{display:grid;gap:36px}
-@media (min-width:900px){.contact{grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}}
-.contact h2{font-size:clamp(1.9rem,3.8vw,2.7rem)}
-.contact .lead{margin-top:16px;color:var(--ink-2);font-size:1.08rem}
-.c-list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
-.c-list a,.c-list div{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:border-color .15s ease}
-.c-list a:hover{border-color:var(--brand)}
-.c-list .ico{margin:0;width:42px;height:42px;flex:none}
+.contact{padding:clamp(22px,4.4vw,52px);border-radius:40px;display:grid;gap:30px}
+@media (min-width:980px){.contact{grid-template-columns:1fr 1.08fr;gap:52px}}
+.contact h2{margin-top:16px;font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.045em;background:var(--h-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.contact .lead{margin-top:14px;color:var(--ink-2);font-size:1.06rem}
+.c-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.c-list a,.c-list .row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:22px;text-decoration:none;background:var(--chip);border:1px solid var(--chip-b);transition:transform .25s var(--ease),background-color .25s}
+.c-list a:hover{transform:scale(1.02)}
+.c-list .appi{width:46px;height:46px;flex:none}
+.c-list .appi svg{width:22px;height:22px}
 .c-list small{display:block;color:var(--ink-2);font-size:.8rem}
 .c-list strong{font-weight:600;font-size:.98rem;word-break:break-word}
-form.enq{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
-form.enq h3{font-size:1.35rem}
-form.enq .hint{margin-top:6px;color:var(--ink-2);font-size:.92rem}
-.field{margin-top:18px}
-.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
+.form h3{font-size:1.4rem;letter-spacing:-.025em}
+.form .hint{margin-top:6px;color:var(--ink-2);font-size:.92rem}
+.field{margin-top:16px}
+.field label{display:block;font-size:.86rem;font-weight:600;margin-bottom:7px}
 .field label span{font-weight:400;color:var(--ink-2)}
-.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.field textarea{min-height:120px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
-.two{display:grid;gap:0 14px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--field);border:1px solid var(--field-b);border-radius:18px;padding:13px 16px;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.field textarea{min-height:124px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.field ::placeholder{color:var(--ink-3)}
+.two{display:grid;gap:0 12px}
 @media (min-width:560px){.two{grid-template-columns:1fr 1fr}}
-.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.form-actions .btn{flex:1 1 180px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions .btn{flex:1 1 180px}
 
 /* Footer */
-footer{border-top:1px solid var(--line);padding:40px 0 48px}
-.foot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
-.foot .tag{margin-top:8px;color:var(--ink-2);font-size:.92rem}
-.foot nav{display:flex;flex-wrap:wrap;gap:10px 24px}
-.foot nav a{text-decoration:none;color:var(--ink-2);font-size:.92rem}
+footer{padding:8px 0 40px}
+.foot{padding:24px 28px;border-radius:32px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+.foot .tag{margin-top:4px;color:var(--ink-2);font-size:.9rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot nav a{text-decoration:none;color:var(--ink-2);font-size:.9rem}
 .foot nav a:hover{color:var(--ink)}
-.legal{margin-top:28px;font-size:.84rem;color:var(--ink-2)}
+.legal{margin-top:16px;text-align:center;font-size:.82rem;color:var(--ink-3)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .win:hover{--tz:0px}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- Immersive environment: night sky or dawn over the Rann of Kutch -->
+<div class="env" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="stars"></div>
+  <div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+  <div class="sun"></div>
+  <svg class="dunes" viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <path class="d1" d="M0 205C240 168 430 192 650 200S1090 160 1440 196V320H0Z"/>
+    <path class="d2" d="M0 256C300 232 520 246 770 252S1190 228 1440 246V320H0Z"/>
+  </svg>
+  <canvas class="gl"></canvas>
+  <div class="grain"></div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 32 32">
@@ -325,74 +483,106 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
     <path class="logo-ray" d="M16 8.5v2.2M9.6 12l1.5 1.5M22.4 12l-1.5 1.5" fill="none" stroke-width="2.2" stroke-linecap="round"/>
   </symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-forms" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6v3H9z"/><path d="M15 5h2.5A1.5 1.5 0 0 1 19 6.5v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-13A1.5 1.5 0 0 1 6.5 5H9"/><path d="M8.5 13.5l2.4 2.4 4.6-4.8"/></g></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M10 13l-2 2 2 2M14 13l2 2-2 2"/></g></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9 4.75 4.75 0 0 1 17.5 18.5z"/><path d="M12 11v5M9.8 13.2L12 11l2.2 2.2"/></g></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.6"/><path d="M8 7.25h.01M8 16.75h.01M12 7.25h4M12 16.75h4"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l1.6-5h12.8L20 9.5"/><path d="M4 9.5h16v1a3 3 0 0 1-5.33 1.9A3 3 0 0 1 12 13.5a3 3 0 0 1-2.67-1.1A3 3 0 0 1 4 10.5z"/><path d="M5.5 13v7h13v-7M10 20v-4h4v4"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.2 9.3c.2 2.4 2.6 4.9 5.2 5.4l1.1-1.2-1.7-.9-.8.6c-.9-.4-1.9-1.4-2.3-2.3l.6-.8-.9-1.7z"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h3"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></g></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><path d="M14 14h2.5v2.5M20 14v.01M17.5 20H20v-2.5M14 17.5V20"/></g></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></g></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4"/><path d="M10.9 12.6L19 4.5M15.5 8l2.5 2.5M13.4 10.1l1.8 1.8"/></g></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 2.6v5.4c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V6.1z"/><path d="M9 12l2.2 2.2L15.5 10"/></g></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></g></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></g></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 2.6v5.4c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V6.1z"/><path d="M9 12l2.2 2.2L15.5 10"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<header class="top">
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Jaghit Labs home">
-      <svg aria-hidden="true"><use href="#logo"/></svg>
-      Jaghit Labs
-    </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <nav class="nav-links" id="nav-links" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#how">How we work</a>
-      <a href="#projects">Projects</a>
-      <a href="#work">Experience</a>
-      <a href="#about">About</a>
-      <a class="btn btn-primary" href="#contact">Talk to us</a>
-    </nav>
-  </div>
+<!-- Floating top ornament -->
+<header class="orn-top glass">
+  <a class="brand" href="#top" aria-label="Jaghit Labs home"><svg aria-hidden="true"><use href="#logo"/></svg>Jaghit Labs</a>
+  <nav class="orn-links" aria-label="Main">
+    <a href="#services" data-spy>Services</a>
+    <a href="#how" data-spy>How we work</a>
+    <a href="#projects" data-spy>Projects</a>
+    <a href="#work" data-spy>Experience</a>
+    <a href="#about" data-spy>About</a>
+  </nav>
+  <button class="env-btn" type="button" aria-label="Switch environment">
+    <svg class="sunic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <span class="lbl">Dawn</span>
+  </button>
+  <a class="btn btn-primary" href="#contact">Talk to us</a>
 </header>
+
+<!-- Floating bottom ornament (phones) -->
+<nav class="orn-bot glass" aria-label="Sections">
+  <a href="#services" data-spy><svg aria-hidden="true"><use href="#i-star"/></svg>Services</a>
+  <a href="#how" data-spy><svg aria-hidden="true"><use href="#i-steps"/></svg>Process</a>
+  <a href="#projects" data-spy><svg aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
+  <a href="#about" data-spy><svg aria-hidden="true"><use href="#i-user"/></svg>About</a>
+  <a href="#contact" data-spy><svg aria-hidden="true"><use href="#i-chat"/></svg>Contact</a>
+</nav>
 
 <main id="main">
 
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="pill"><b>Bhuj, Kutch</b> Software &amp; cloud studio</span>
-        <h1>Technology for the <em>good of all.</em></h1>
-        <p class="lead">Jaghit Labs builds web apps, digital forms and data systems, and keeps them running safely on the cloud, for NGOs, small businesses and growing teams. Honest work, explained simply, from people who care how it turns out.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#contact">Start a project
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#services">See what we do</a>
+    <div class="hero-stage">
+      <div class="slot rv">
+        <div class="win glass hero-main" data-tilt="3">
+          <span class="status"><span class="dot"></span>Taking new projects · Bhuj, Kutch</span>
+          <h1>Technology for the <em>good of all.</em></h1>
+          <p class="lead">Jaghit Labs builds web apps, digital forms and data systems, and keeps them running safely on the cloud, for NGOs, small businesses and growing teams. Honest work, explained simply.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#contact">Start a project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-glass" href="#services">Explore services</a>
+          </div>
         </div>
+        <div class="grab" aria-hidden="true"></div>
       </div>
 
-      <aside class="meaning" aria-label="What Jaghit means">
-        <div class="script" lang="gu">જગહિત</div>
-        <div class="script-2" lang="hi">जगहित</div>
-        <p class="pron"><i>jag</i> (world) + <i>hit</i> (good, welfare)</p>
-        <p class="def">“The welfare of the world; doing good for everyone.”</p>
-        <hr>
-        <p class="promise">Our name is our promise. Every system we build should make someone’s work easier, and their day a little better.</p>
-        <ul class="facts">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Built in Kutch, serving clients across India</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free first consultation</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Fixed, written quotes before work starts</li>
-        </ul>
-      </aside>
+      <div class="slot slot-meaning rv">
+        <aside class="win glass hero-meaning" data-tilt="6" aria-label="What Jaghit means">
+          <div class="globe-wrap">
+            <canvas class="globe" role="img" aria-label="A glowing globe with light trails from Bhuj to cities in India and around the world"></canvas>
+            <span class="globe-hint">Drag to spin</span>
+          </div>
+          <div class="script-row">
+            <div class="script" lang="gu">જગહિત</div>
+            <div class="script-2" lang="hi">जगहित</div>
+          </div>
+          <p class="pron"><b>jag</b> (world) + <b>hit</b> (good, welfare)</p>
+          <p class="def">“The welfare of the world; doing good for everyone.”</p>
+          <div class="sep"></div>
+          <ul class="facts">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Built in Kutch, serving all of India</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free first consultation</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Fixed, written quotes</li>
+          </ul>
+        </aside>
+        <div class="grab" aria-hidden="true"></div>
+      </div>
     </div>
 
-    <div class="stats">
-      <div class="stat"><strong>3 years</strong><span>running production systems on AWS</span></div>
-      <div class="stat"><strong>4 apps</strong><span>moved from DigitalOcean to AWS, fully automated</span></div>
-      <div class="stat"><strong>3 languages</strong><span>Gujarati, Hindi and English</span></div>
-      <div class="stat"><strong>1 contact</strong><span>you talk to the person who builds your system</span></div>
+    <div class="floaters">
+      <div class="float glass rv"><strong>3 years</strong><span>running production systems on AWS</span></div>
+      <div class="float glass rv"><strong>4 apps</strong><span>moved from DigitalOcean to AWS, fully automated</span></div>
+      <div class="float glass rv"><strong>3 languages</strong><span>Gujarati, Hindi and English</span></div>
+      <div class="float glass rv"><strong>1 contact</strong><span>you talk to the person who builds it</span></div>
     </div>
   </div>
 </section>
@@ -400,44 +590,44 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 <!-- SERVICES -->
 <section id="services">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">What we do</span>
-      <h2>From the first form to the last server, handled with care.</h2>
+    <div class="head rv">
+      <span class="cap"><i></i>What we do</span>
+      <h2>From the first form to the last server.</h2>
       <p>We build the software, set up where it lives, and stay around to look after it. One team, start to finish.</p>
     </div>
-    <div class="grid">
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6v3H9z"/><path d="M15 5h2.5A1.5 1.5 0 0 1 19 6.5v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-13A1.5 1.5 0 0 1 6.5 5H9"/><path d="M8.5 13.5l2.4 2.4 4.6-4.8"/></svg></div>
+    <div class="grid stage">
+      <article class="win glass card rv" data-tilt="7">
+        <div class="appi" style="--c1:#FFC46B;--c2:#E0731A"><svg aria-hidden="true"><use href="#i-forms"/></svg></div>
         <h3>Digital forms &amp; data systems</h3>
         <p>Turn paper registers and scattered Excel sheets into simple online forms, with approvals, photos, reports and one-click exports. Made for field teams, in Gujarati and English.</p>
         <ul class="tags"><li>Forms</li><li>Approvals</li><li>Reports</li><li>Excel / PDF</li></ul>
       </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="appi" style="--c1:#8E9BFF;--c2:#3B47C4"><svg aria-hidden="true"><use href="#i-app"/></svg></div>
         <h3>Web applications</h3>
         <p>Custom portals, dashboards, admin panels and REST APIs that fit the way your team actually works. Built with automated tests, so they stay safe to change and upgrade.</p>
         <ul class="tags"><li>Laravel</li><li>Livewire</li><li>Angular</li><li>Python</li><li>REST APIs</li></ul>
       </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9 4.75 4.75 0 0 1 17.5 18.5z"/><path d="M12 11v5M9.8 13.2L12 11l2.2 2.2"/></svg></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="appi" style="--c1:#6FD6FF;--c2:#2477D6"><svg aria-hidden="true"><use href="#i-cloud"/></svg></div>
         <h3>Cloud &amp; DevOps</h3>
         <p>AWS setup and migrations, infrastructure as code, and CI/CD pipelines that test and deploy every change automatically. Fewer late-night surprises.</p>
         <ul class="tags"><li>AWS</li><li>Terraform</li><li>GitHub Actions</li><li>GitLab CI</li><li>Docker</li><li>Kubernetes</li></ul>
       </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.6"/><path d="M8 7.25h.01M8 16.75h.01M12 7.25h4M12 16.75h4"/></svg></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="appi" style="--c1:#6EE7C8;--c2:#14907E"><svg aria-hidden="true"><use href="#i-server"/></svg></div>
         <h3>Hosting &amp; care plans</h3>
         <p>We host and look after your app or website: daily backups, SSL, security updates, monitoring, and a real person to call when something needs fixing.</p>
         <ul class="tags"><li>Backups</li><li>SSL</li><li>Monitoring</li><li>Grafana</li><li>Support</li></ul>
       </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="appi" style="--c1:#C9A2FF;--c2:#7B3FD1"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
         <h3>Cloud &amp; app security</h3>
         <p>Cloud access limited to exactly what is needed, with no stored keys. One secure login for all your tools, two-factor login, user roles, and regular checks for open ports and public files.</p>
         <ul class="tags"><li>AWS IAM</li><li>SSO</li><li>Two-factor</li><li>Security Hub</li><li>Tailscale</li></ul>
       </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="appi" style="--c1:#FF9DB0;--c2:#D3456A"><svg aria-hidden="true"><use href="#i-globe"/></svg></div>
         <h3>Websites</h3>
         <p>Fast, clear websites for organisations and businesses: easy to update, mobile-friendly, and found on Google.</p>
         <ul class="tags"><li>Responsive</li><li>SEO basics</li><li>Fast hosting</li></ul>
@@ -446,44 +636,32 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   </div>
 </section>
 
-<!-- WHO WE HELP -->
-<section class="alt" id="who">
+<!-- WHO WE HELP: windows arranged in an arc -->
+<section id="who">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Who we help</span>
+    <div class="head rv">
+      <span class="cap"><i></i>Who we help</span>
       <h2>Good work deserves good tools.</h2>
     </div>
-    <div class="aud">
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+    <div class="arc stage">
+      <article class="win glass card rv" data-tilt="5">
+        <div class="appi" style="--c1:#FFC46B;--c2:#E0731A"><svg aria-hidden="true"><use href="#i-heart"/></svg></div>
         <h3>NGOs &amp; trusts</h3>
         <p>Spend less time on registers and reports, and more time with the people you serve.</p>
-        <ul>
-          <li>Beneficiary and project records</li>
-          <li>Field data with photos and location</li>
-          <li>Funder-ready reports in minutes</li>
-        </ul>
-        <span class="note">Special pricing for registered NGOs</span>
+        <ul><li>Beneficiary and project records</li><li>Field data with photos and location</li><li>Funder-ready reports in minutes</li></ul>
+        <span class="badge">Special pricing for registered NGOs</span>
       </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5l1.6-5h12.8L20 9.5"/><path d="M4 9.5h16v1a3 3 0 0 1-5.33 1.9A3 3 0 0 1 12 13.5a3 3 0 0 1-2.67-1.1A3 3 0 0 1 4 10.5z"/><path d="M5.5 13v7h13v-7M10 20v-4h4v4"/></svg></div>
+      <article class="win glass card rv" data-tilt="5">
+        <div class="appi" style="--c1:#8E9BFF;--c2:#3B47C4"><svg aria-hidden="true"><use href="#i-shop"/></svg></div>
         <h3>Small &amp; growing businesses</h3>
         <p>Look professional online and stop running the business on WhatsApp and notebooks.</p>
-        <ul>
-          <li>Websites and customer portals</li>
-          <li>Billing, stock and internal tools</li>
-          <li>Safe hosting with support</li>
-        </ul>
+        <ul><li>Websites and customer portals</li><li>Billing, stock and internal tools</li><li>Safe hosting with support</li></ul>
       </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg></div>
+      <article class="win glass card rv" data-tilt="5">
+        <div class="appi" style="--c1:#6FD6FF;--c2:#2477D6"><svg aria-hidden="true"><use href="#i-code"/></svg></div>
         <h3>Startups &amp; software teams</h3>
         <p>Ship faster and sleep better, with cloud and release automation done properly.</p>
-        <ul>
-          <li>Migrations to AWS</li>
-          <li>CI/CD pipelines and GitOps</li>
-          <li>Security checks, logging and dashboards</li>
-        </ul>
+        <ul><li>Migrations to AWS</li><li>CI/CD pipelines and GitOps</li><li>Security checks, logging and dashboards</li></ul>
       </article>
     </div>
   </div>
@@ -492,36 +670,37 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 <!-- HOW WE WORK -->
 <section id="how">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">How we work</span>
+    <div class="head rv">
+      <span class="cap"><i></i>How we work</span>
       <h2>Clear steps. No surprises.</h2>
       <p>You always know what is being built, what it costs and when it will be ready.</p>
     </div>
-    <ol class="steps">
-      <li class="step"><h3>Listen</h3><p>A free first call or visit. We learn how you work today, even if it’s all on paper.</p></li>
-      <li class="step"><h3>Plan</h3><p>A written scope, a fixed quote and a timeline, agreed before any work starts.</p></li>
-      <li class="step"><h3>Build</h3><p>You see working progress every week and give feedback as we go.</p></li>
-      <li class="step"><h3>Launch &amp; train</h3><p>We set everything up, train your team and leave a simple user guide.</p></li>
-      <li class="step"><h3>Care</h3><p>An optional monthly plan for hosting, backups, updates and support.</p></li>
+    <ol class="steps stage">
+      <li class="win glass step rv" data-tilt="8"><span class="num" aria-hidden="true"></span><div><h3>Listen</h3><p>A free first call or visit. We learn how you work today, even if it’s all on paper.</p></div></li>
+      <li class="win glass step rv" data-tilt="8"><span class="num" aria-hidden="true"></span><div><h3>Plan</h3><p>A written scope, a fixed quote and a timeline, agreed before any work starts.</p></div></li>
+      <li class="win glass step rv" data-tilt="8"><span class="num" aria-hidden="true"></span><div><h3>Build</h3><p>You see working progress every week and give feedback as we go.</p></div></li>
+      <li class="win glass step rv" data-tilt="8"><span class="num" aria-hidden="true"></span><div><h3>Launch &amp; train</h3><p>We set everything up, train your team and leave a simple user guide.</p></div></li>
+      <li class="win glass step rv" data-tilt="8"><span class="num" aria-hidden="true"></span><div><h3>Care</h3><p>An optional monthly plan for hosting, backups, updates and support.</p></div></li>
     </ol>
-    <div class="pay-note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h3"/></svg>
+    <div class="pay glass rv">
+      <svg aria-hidden="true"><use href="#i-card"/></svg>
       <p><b>Pay as you see progress.</b> Projects are split into milestones, so you pay in parts as each stage is delivered, never everything up front.</p>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
-<section class="alt projects" id="projects">
+<section class="projects" id="projects">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Projects</span>
+    <div class="head rv">
+      <span class="cap"><i></i>Projects</span>
       <h2>Things we’ve built.</h2>
       <p>Websites, products and tools we designed, built and run ourselves. Have a look around.</p>
     </div>
 
-    <div class="feats">
-      <article class="feat">
+    <div class="feats stage">
+      <!-- Featured 1: KFFFDT website -->
+      <article class="win glass feat rv" data-tilt="3">
         <div class="vis">
           <figure class="shot s1">
             <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>kfffdt.org.in</span></div>
@@ -542,11 +721,12 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Plain HTML and CSS: no plugins to update and nothing to hack.</span></li>
           </ul>
           <ul class="tags"><li>HTML &amp; CSS</li><li>Three.js</li><li>Python</li><li>GitHub Pages</li></ul>
-          <a class="btn btn-ghost" href="https://tejas20002.github.io/kfffdt/" target="_blank" rel="noopener">See the preview <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <a class="btn btn-glass" href="https://tejas20002.github.io/kfffdt/" target="_blank" rel="noopener">See the preview <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
         </div>
       </article>
 
-      <article class="feat flip">
+      <!-- Featured 2: DevOps Dashboard -->
+      <article class="win glass feat flip rv" data-tilt="3">
         <div class="vis">
           <div class="shot dash" aria-hidden="true">
             <div class="bar"><i></i><i></i><i></i><span>DevOps Dashboard</span></div>
@@ -559,10 +739,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
                   <div><small>Uptime</small><strong>99.98%</strong><em>24 of 24 up</em></div>
                 </div>
                 <div class="d-chart">
-                  <i style="--h:42%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:50%"></i><i style="--h:46%"></i><i style="--h:58%"></i><i style="--h:52%"></i><i style="--h:49%"></i><i class="hi" style="--h:88%"></i><i style="--h:56%"></i><i style="--h:47%"></i><i style="--h:44%"></i><i style="--h:41%"></i>
+                  <i style="--h:42%;--i:0"></i><i style="--h:48%;--i:1"></i><i style="--h:40%;--i:2"></i><i style="--h:55%;--i:3"></i><i style="--h:50%;--i:4"></i><i style="--h:46%;--i:5"></i><i style="--h:58%;--i:6"></i><i style="--h:52%;--i:7"></i><i style="--h:49%;--i:8"></i><i class="hi" style="--h:88%;--i:9"></i><i style="--h:56%;--i:10"></i><i style="--h:47%;--i:11"></i><i style="--h:44%;--i:12"></i><i style="--h:41%;--i:13"></i>
                 </div>
                 <ul class="d-rows">
-                  <li><i></i>api · HTTPS check<span>200 · 182 ms</span></li>
+                  <li><i class="ok"></i>api · HTTPS check<span>200 · 182 ms</span></li>
                   <li><i class="warn"></i>Unattached EBS volume<span>Waste</span></li>
                   <li><i class="bad"></i>Port 22 open to the world<span>High</span></li>
                 </ul>
@@ -587,131 +767,140 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
       </article>
     </div>
 
-    <div class="grid more">
-      <article class="card">
-        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-qr"/></svg></div><span class="kind">University app</span></div>
+    <div class="grid g3 stage more">
+      <article class="win glass card rv" data-tilt="7">
+        <div class="row"><div class="appi" style="--c1:#6EE7B7;--c2:#059669"><svg aria-hidden="true"><use href="#i-qr"/></svg></div><span class="kind">University app</span></div>
         <h3>Hostel gate pass</h3>
         <p>RK University’s hostel leave app, in use since 2022. The student applies, the parent and then the rector approve, and a one-time QR code is scanned at exit and entry. It also has Google sign-in, push notifications and an admin panel.</p>
         <ul class="tags"><li>Laravel</li><li>OAuth2</li><li>Firebase</li><li>QR codes</li></ul>
       </article>
-      <article class="card">
-        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><span class="kind">Chat automation</span></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="row"><div class="appi" style="--c1:#FF9DB0;--c2:#D3456A"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><span class="kind">Chat automation</span></div>
         <h3>Rcher chatbots</h3>
         <p>An auto-reply and chatbot service for WhatsApp, Telegram, SMS and Signal. Businesses set simple keyword rules to build their own chatbots and welcome messages.</p>
         <ul class="tags"><li>WhatsApp</li><li>Telegram</li><li>SMS</li><li>Signal</li></ul>
       </article>
-      <article class="card">
-        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></div><span class="kind">Security</span></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="row"><div class="appi" style="--c1:#C9A2FF;--c2:#7B3FD1"><svg aria-hidden="true"><use href="#i-lock"/></svg></div><span class="kind">Security</span></div>
         <h3>Scutum passwordless login</h3>
         <p>A passwordless login and identity system. People sign in with one-time codes and secure tokens, so there are no passwords to forget or steal.</p>
         <ul class="tags"><li>OTP</li><li>Tokens</li><li>Identity</li></ul>
       </article>
-      <article class="card">
-        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-link"/></svg></div><span class="kind">Product</span></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="row"><div class="appi" style="--c1:#8E9BFF;--c2:#3B47C4"><svg aria-hidden="true"><use href="#i-link"/></svg></div><span class="kind">Product</span></div>
         <h3>ETUS link shortener</h3>
         <p>A web and mobile link shortener with public, private and password-protected links and custom subdomains.</p>
         <ul class="tags"><li>Web</li><li>Mobile</li><li>Custom domains</li></ul>
       </article>
-      <article class="card">
-        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-key"/></svg></div><span class="kind">Open source</span></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="row"><div class="appi" style="--c1:#FFC46B;--c2:#E0731A"><svg aria-hidden="true"><use href="#i-key"/></svg></div><span class="kind">Open source</span></div>
         <h3>Safe SSH key maker</h3>
         <p>A small web tool that creates SSH keys inside a locked-down container: no admin rights, read-only, and keys kept only in memory.</p>
         <ul class="tags"><li>Docker</li><li>Python</li><li>OpenSSH</li></ul>
         <a class="card-link" href="https://github.com/Tejas20002/ssh-keygen-web" target="_blank" rel="noopener">View the code <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
       </article>
-      <article class="card">
-        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><span class="kind">Automation</span></div>
+      <article class="win glass card rv" data-tilt="7">
+        <div class="row"><div class="appi" style="--c1:#6FD6FF;--c2:#2477D6"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><span class="kind">Automation</span></div>
         <h3>Certificate pin sync</h3>
         <p>A scheduled script that reads the live TLS certificate pin and updates it in Firebase, so two mobile apps keep connecting securely after every certificate renewal.</p>
         <ul class="tags"><li>Bash</li><li>OpenSSL</li><li>Firebase</li><li>cron</li></ul>
       </article>
     </div>
-    <p class="gh-more"><a class="btn btn-ghost" href="https://github.com/Tejas20002" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg>See more on GitHub</a></p>
+    <p class="gh-more rv"><a class="btn btn-glass" href="https://github.com/Tejas20002" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg>See more on GitHub</a></p>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
 <section class="work" id="work">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Experience</span>
+    <div class="head rv">
+      <span class="cap"><i></i>Experience</span>
       <h2>Work behind Jaghit Labs.</h2>
       <p>Cloud, security and software work our founder has delivered for employers and clients.</p>
     </div>
-    <div class="grid">
-      <article class="card">
-        <div class="kind">Cloud migration</div>
+    <div class="grid g3 stage">
+      <article class="win glass card rv" data-tilt="7">
+        <span class="kind">Cloud migration</span>
         <h3>Four production apps moved to AWS</h3>
         <p>Moved four education and transport platforms from DigitalOcean to Amazon ECS, with all infrastructure written in Terraform. Every code push builds a Docker image, pushes it to Amazon ECR and redeploys, and the same pipeline now runs a fifth app.</p>
         <ul class="tags"><li>AWS ECS</li><li>Terraform</li><li>GitHub Actions</li><li>Docker</li></ul>
       </article>
-      <article class="card">
-        <div class="kind">Cloud security</div>
+      <article class="win glass card rv" data-tilt="7">
+        <span class="kind">Cloud security</span>
         <h3>A nonprofit moved to a new AWS account</h3>
         <p>Moved a nonprofit’s production backend and CMS servers to a new AWS account and planned the DNS cutover. Full-access permissions were replaced with a least-privilege role, so the servers need no access keys at all.</p>
         <ul class="tags"><li>EC2</li><li>IAM</li><li>S3</li><li>Cloudflare</li></ul>
       </article>
-      <article class="card">
-        <div class="kind">App upgrade</div>
+      <article class="win glass card rv" data-tilt="7">
+        <span class="kind">App upgrade</span>
         <h3>Laravel 8 to 13, without breaking it</h3>
         <p>Upgraded a production Laravel 8 app to Laravel 13 and PHP 8.3 one version at a time, protected by 141 new automated tests, and fixed the hidden bugs the upgrade uncovered.</p>
         <ul class="tags"><li>Laravel</li><li>PHP 8.3</li><li>PHPUnit</li><li>Playwright</li></ul>
       </article>
-      <article class="card">
-        <div class="kind">Kubernetes &amp; GitOps</div>
+      <article class="win glass card rv" data-tilt="7">
+        <span class="kind">Kubernetes &amp; GitOps</span>
         <h3>Deployments that sync from Git</h3>
         <p>An Amazon EKS cluster built with Terraform, with apps packaged in Helm and kept in sync with Git by ArgoCD, so a reviewed change is the only way anything reaches production.</p>
         <ul class="tags"><li>EKS</li><li>Terraform</li><li>Helm</li><li>ArgoCD</li></ul>
       </article>
-      <article class="card">
-        <div class="kind">Security</div>
+      <article class="win glass card rv" data-tilt="7">
+        <span class="kind">Security</span>
         <h3>Single sign-on for a client team</h3>
         <p>Deployed a self-hosted Authentik identity provider, so the client’s team signs in once to reach all of their tools.</p>
         <ul class="tags"><li>Authentik</li><li>SSO</li><li>Linux</li><li>Nginx</li></ul>
       </article>
-      <article class="card">
-        <div class="kind">Monitoring</div>
+      <article class="win glass card rv" data-tilt="7">
+        <span class="kind">Monitoring</span>
         <h3>Logs and dashboards in one place</h3>
         <p>Central logging and monitoring dashboards with Grafana, Loki and Promtail, so problems are spotted and fixed before users notice.</p>
         <ul class="tags"><li>Grafana</li><li>Loki</li><li>Promtail</li></ul>
       </article>
     </div>
 
-    <p class="stack-label">Tools we work with</p>
-    <ul class="stack">
-      <li>AWS</li><li>Terraform</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>ArgoCD</li><li>GitHub Actions</li><li>GitLab CI</li><li>Laravel</li><li>Livewire</li><li>PHP</li><li>Angular</li><li>Python</li><li>JavaScript</li><li>Tailwind CSS</li><li>Bash</li><li>MySQL</li><li>PostgreSQL</li><li>Redis</li><li>Firebase</li><li>Nginx</li><li>Cloudflare</li><li>Grafana</li><li>Security Hub</li><li>GuardDuty</li><li>Playwright</li><li>Linux</li>
-    </ul>
+    <div class="marquee rv">
+      <p class="label">Tools we work with</p>
+      <div class="viewport">
+        <ul class="track">
+          <li>AWS</li><li>Terraform</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>ArgoCD</li><li>GitHub Actions</li><li>GitLab CI</li><li>Laravel</li><li>Livewire</li><li>PHP</li><li>Angular</li><li>Python</li><li>JavaScript</li><li>Tailwind CSS</li><li>Bash</li><li>MySQL</li><li>PostgreSQL</li><li>Redis</li><li>Firebase</li><li>Nginx</li><li>Cloudflare</li><li>Grafana</li><li>Security Hub</li><li>GuardDuty</li><li>Playwright</li><li>Linux</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section class="alt" id="about">
-  <div class="wrap founder">
-    <div>
-      <!-- To use a photo: put photo.jpg next to this file and replace "TH" with <img src="photo.jpg" alt="Tejas Hirani"> -->
-      <div class="avatar" aria-hidden="true">TH</div>
-      <div class="founder-name">Tejas Jagdish Hirani</div>
-      <div class="founder-role">Founder, Jaghit Labs · Bhuj, Kutch</div>
-      <div class="founder-links">
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/tjhirani" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/Tejas20002" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="#contact">Contact</a>
+<section id="about">
+  <div class="wrap">
+    <div class="slot rv">
+      <div class="win glass about" data-tilt="2">
+        <div>
+          <!-- To use a photo: put photo.jpg next to this file and replace TH with <img src="photo.jpg" alt="Tejas Hirani"> -->
+          <div class="persona"><span>TH</span></div>
+          <div class="who">Tejas Jagdish Hirani</div>
+          <div class="role">Founder · Bhuj, Kutch</div>
+          <div class="links">
+            <a class="btn btn-glass" href="https://www.linkedin.com/in/tjhirani" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-glass" href="https://github.com/Tejas20002" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-glass" href="#contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <span class="cap"><i></i>About us</span>
+          <h2>Hello, I’m Tejas.</h2>
+          <p class="big">I started Jaghit Labs to bring dependable technology to the people doing good work around me: NGOs, local businesses and growing teams.</p>
+          <p class="txt">I’m a DevOps engineer and full-stack developer from Bhuj. For the past three years I’ve run production systems on AWS: migrating apps, automating releases with CI/CD, limiting who can access what, and keeping servers healthy and monitored. Alongside that, I build and upgrade web apps in Laravel, Angular, Livewire and Python, with automated tests that keep them safe to change.</p>
+          <p class="txt">I finished my B.Tech in Computer Engineering while working full-time, and I’ve taught PHP and Laravel to students. When you work with Jaghit Labs, you talk directly to the person who designs, builds and runs your system.</p>
+          <ul class="creds">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>B.Tech, Computer Engineering</b><br>RK University, Rajkot</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Diploma, Computer Engineering</b><br>RK University, Rajkot</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>3 years in DevOps</b><br>AWS, Terraform, Kubernetes, CI/CD</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Developer &amp; trainer</b><br>Laravel, PHP, Angular, Python</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Cloud security</b><br>Least-privilege IAM, SSO, Security Hub, GuardDuty</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Open-source contributor</b><br>Public code on GitHub</span></li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="founder-text">
-      <span class="eyebrow">About us</span>
-      <h2>Hello, I’m Tejas.</h2>
-      <p class="big">I started Jaghit Labs to bring dependable technology to the people doing good work around me: NGOs, local businesses and growing teams.</p>
-      <p>I’m a DevOps engineer and full-stack developer from Bhuj. For the past three years I’ve run production systems on AWS: migrating apps, automating releases with CI/CD, limiting who can access what, and keeping servers healthy and monitored. Alongside that, I build and upgrade web apps in Laravel, Angular, Livewire and Python, with automated tests that keep them safe to change.</p>
-      <p>I finished my B.Tech in Computer Engineering while working full-time, and I’ve taught PHP and Laravel to students. When you work with Jaghit Labs, you talk directly to the person who designs, builds and runs your system.</p>
-      <ul class="creds">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>B.Tech, Computer Engineering</b><br>RK University, Rajkot</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Diploma, Computer Engineering</b><br>RK University, Rajkot</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>3 years in DevOps</b><br>AWS, Terraform, Kubernetes, CI/CD</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Developer &amp; trainer</b><br>Laravel, PHP, Angular, Python</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Cloud security</b><br>Least-privilege IAM, SSO, Security Hub, GuardDuty</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Open-source contributor</b><br>Public code on GitHub</span></li>
-      </ul>
+      <div class="grab" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -719,65 +908,70 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 <!-- PROMISE -->
 <section id="promise">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Our promise</span>
+    <div class="head rv">
+      <span class="cap"><i></i>Our promise</span>
       <h2>Seva in every line of code.</h2>
       <p>The values that come with every project, big or small.</p>
     </div>
-    <div class="promise-grid">
-      <article class="card"><div class="num">01</div><h3>Work that helps</h3><p>We say yes to projects that make a real difference, and build them as if they were for our own family.</p></article>
-      <article class="card"><div class="num">02</div><h3>Honest pricing</h3><p>A written quote before we start, milestone payments, and no surprise bills.</p></article>
-      <article class="card"><div class="num">03</div><h3>Your data is yours</h3><p>Hosting and domains are in your name. Your data stays private and is never sold or reused.</p></article>
-      <article class="card"><div class="num">04</div><h3>Explained simply</h3><p>No jargon. We explain in Gujarati, Hindi or English, and train your team until they feel at home.</p></article>
+    <div class="promise-grid stage">
+      <article class="win glass card rv" data-tilt="8"><div class="pn">01</div><h3>Work that helps</h3><p>We say yes to projects that make a real difference, and build them as if they were for our own family.</p></article>
+      <article class="win glass card rv" data-tilt="8"><div class="pn">02</div><h3>Honest pricing</h3><p>A written quote before we start, milestone payments, and no surprise bills.</p></article>
+      <article class="win glass card rv" data-tilt="8"><div class="pn">03</div><h3>Your data is yours</h3><p>Hosting and domains are in your name. Your data stays private and is never sold or reused.</p></article>
+      <article class="win glass card rv" data-tilt="8"><div class="pn">04</div><h3>Explained simply</h3><p>No jargon. We explain in Gujarati, Hindi or English, and train your team until they feel at home.</p></article>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="alt" id="contact">
-  <div class="wrap contact">
-    <div>
-      <span class="eyebrow">Contact</span>
-      <h2>Let’s build something good.</h2>
-      <p class="lead">Tell us about your paper forms, your website, or the server that keeps going down. The first conversation is free, and you’ll hear back within one working day.</p>
-      <ul class="c-list">
-        <li><a href="https://wa.me/918511708570" target="_blank" rel="noopener">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.2 9.3c.2 2.4 2.6 4.9 5.2 5.4l1.1-1.2-1.7-.9-.8.6c-.9-.4-1.9-1.4-2.3-2.3l.6-.8-.9-1.7z"/></svg></span>
-          <span><small>WhatsApp or call</small><strong>+91 85117 08570</strong></span></a></li>
-        <li><a href="mailto:tejashirani55@gmail.com">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>
-          <span><small>Email</small><strong>tejashirani55@gmail.com</strong></span></a></li>
-        <li><div>
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-          <span><small>Based in</small><strong>Bhuj, Kutch, Gujarat</strong><small>On-site in Kutch, remote across India</small></span></div></li>
-      </ul>
-    </div>
+<section id="contact">
+  <div class="wrap">
+    <div class="slot rv">
+      <div class="win glass contact" data-tilt="2">
+        <div>
+          <span class="cap"><i></i>Contact</span>
+          <h2>Let’s build something good.</h2>
+          <p class="lead">Tell us about your paper forms, your website, or the server that keeps going down. The first conversation is free, and you’ll hear back within one working day.</p>
+          <ul class="c-list">
+            <li><a href="https://wa.me/918511708570" target="_blank" rel="noopener">
+              <span class="appi" style="--c1:#6EE7A8;--c2:#119C5A"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
+              <span><small>WhatsApp or call</small><strong>+91 85117 08570</strong></span></a></li>
+            <li><a href="mailto:tejashirani55@gmail.com">
+              <span class="appi" style="--c1:#8E9BFF;--c2:#3B47C4"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <span><small>Email</small><strong>tejashirani55@gmail.com</strong></span></a></li>
+            <li><div class="row">
+              <span class="appi" style="--c1:#FFC46B;--c2:#E0731A"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+              <span><small>Based in</small><strong>Bhuj, Kutch, Gujarat</strong><small>On-site in Kutch, remote across India</small></span></div></li>
+          </ul>
+        </div>
 
-    <form class="enq" id="enquiry" novalidate>
-      <h3>Tell us what you need</h3>
-      <p class="hint">Fill this in and send it on WhatsApp or by email. Nothing is stored on this website.</p>
-      <div class="two">
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-org">Organisation <span>(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
+        <form class="form" id="enquiry" novalidate>
+          <h3>Tell us what you need</h3>
+          <p class="hint">Fill this in and send it on WhatsApp or by email. Nothing is stored on this website.</p>
+          <div class="two">
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" autocomplete="name" required></div>
+            <div class="field"><label for="f-org">Organisation <span>(optional)</span></label><input id="f-org" autocomplete="organization"></div>
+          </div>
+          <div class="field">
+            <label for="f-need">What do you need help with?</label>
+            <select id="f-need">
+              <option>Digital forms &amp; data system</option>
+              <option>Web application</option>
+              <option>Cloud &amp; DevOps</option>
+              <option>Hosting &amp; care plan</option>
+              <option>Cloud &amp; app security</option>
+              <option>Website</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-msg">A few lines about it</label><textarea id="f-msg" required placeholder="For example: we fill 6 paper forms in the field every day and want them on mobile, with monthly reports."></textarea></div>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" data-via="whatsapp">Send on WhatsApp</button>
+            <button class="btn btn-glass" type="button" data-via="email">Send by email</button>
+          </div>
+        </form>
       </div>
-      <div class="field">
-        <label for="f-need">What do you need help with?</label>
-        <select id="f-need" name="need">
-          <option>Digital forms &amp; data system</option>
-          <option>Web application</option>
-          <option>Cloud &amp; DevOps</option>
-          <option>Hosting &amp; care plan</option>
-          <option>Cloud &amp; app security</option>
-          <option>Website</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div class="field"><label for="f-msg">A few lines about it</label><textarea id="f-msg" name="msg" required placeholder="For example: we fill 6 paper forms in the field every day and want them on mobile, with monthly reports."></textarea></div>
-      <div class="form-actions">
-        <button class="btn btn-primary" type="button" data-via="whatsapp">Send on WhatsApp</button>
-        <button class="btn btn-ghost" type="button" data-via="email">Send by email</button>
-      </div>
-    </form>
+      <div class="grab" aria-hidden="true"></div>
+    </div>
   </div>
 </section>
 
@@ -785,7 +979,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 
 <footer>
   <div class="wrap">
-    <div class="foot">
+    <div class="foot glass">
       <div>
         <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Jaghit Labs</a>
         <p class="tag">Technology for the good of all.</p>
@@ -797,6 +991,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
         <a href="#work">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
+        <a href="classic.html">Classic page</a>
       </nav>
     </div>
     <p class="legal">© <span id="yr">2026</span> Jaghit Labs, a sole proprietorship of Tejas Jagdish Hirani · Bhuj, Kutch, Gujarat, India</p>
@@ -806,38 +1001,502 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 <script>
 (function(){
   var CONTACT = { whatsapp: '918511708570', email: 'tejashirani55@gmail.com' };
-
-  // Mobile menu
-  var btn = document.querySelector('.menu-btn'), links = document.getElementById('nav-links');
-  btn.addEventListener('click', function(){
-    var open = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  links.addEventListener('click', function(e){
-    if (e.target.closest('a')) { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
-  });
-
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  // Enquiry form -> WhatsApp or email
-  var form = document.getElementById('enquiry');
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   function $(id){ return document.getElementById(id); }
-  function need(el, text){ el.setCustomValidity(text); el.reportValidity(); el.focus(); el.addEventListener('input', function(){ el.setCustomValidity(''); }, { once: true }); }
+
+  /* Environment switch (Dawn / Night) */
+  var envBtn = document.querySelector('.env-btn'), theme = document.querySelector('meta[name=theme-color]');
+  function setEnv(e, save){
+    root.setAttribute('data-env', e);
+    envBtn.querySelector('.lbl').textContent = e === 'night' ? 'Night' : 'Dawn';
+    envBtn.setAttribute('aria-label', e === 'night' ? 'Switch to dawn environment' : 'Switch to night environment');
+    if (theme) theme.content = e === 'night' ? '#0E1233' : '#E3D9F7';
+    if (save) { try { localStorage.setItem('jl.env', e); } catch (_) {} }
+  }
+  setEnv(root.getAttribute('data-env') || 'night', false);
+  envBtn.addEventListener('click', function(){ setEnv(root.getAttribute('data-env') === 'night' ? 'dawn' : 'night', true); });
+
+  /* Windows tilt toward the pointer, with a moving highlight */
+  if (fine && !reduce) {
+    document.querySelectorAll('[data-tilt]').forEach(function(el){
+      var max = parseFloat(el.getAttribute('data-tilt')) || 5;
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--ry', ((x - .5) * max).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((.5 - y) * max).toFixed(2) + 'deg');
+        el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      el.addEventListener('pointerleave', function(){ el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  /* Environment depth: parallax with the pointer, sun rises as you scroll */
+  var env = document.querySelector('.env'), px = 0, py = 0, queued = false;
+  function paint(){
+    queued = false;
+    var max = root.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    env.style.setProperty('--rise', (p * 24).toFixed(2) + 'vh');
+    env.style.setProperty('--px', px.toFixed(1) + 'px');
+    env.style.setProperty('--py', py.toFixed(1) + 'px');
+  }
+  function queue(){ if (!queued) { queued = true; requestAnimationFrame(paint); } }
+  if (!reduce) {
+    addEventListener('scroll', queue, { passive: true });
+    if (fine) addEventListener('pointermove', function(e){ px = (e.clientX / innerWidth - .5) * -36; py = (e.clientY / innerHeight - .5) * -22; queue(); }, { passive: true });
+  }
+  paint();
+
+  /* Windows drift forward from depth as they enter view */
+  var rv = document.querySelectorAll('.rv');
+  if (root.classList.contains('js')) {
+    var io = new IntersectionObserver(function(entries){
+      var n = 0;
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var t = en.target; io.unobserve(t);
+        setTimeout(function(){ t.classList.add('in'); }, (n++) * 80);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: .06 });
+    rv.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Tools marquee */
+  var mq = document.querySelector('.marquee'), track = mq && mq.querySelector('.track');
+  if (track && !reduce) {
+    Array.prototype.slice.call(track.children).forEach(function(li){ var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+    mq.classList.add('run');
+  }
+
+  /* Highlight the current section in the ornaments */
+  var spy = document.querySelectorAll('[data-spy]');
+  var so = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      spy.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['services', 'who', 'how', 'projects', 'work', 'about', 'promise', 'contact', 'top'].forEach(function(id){ var s = $(id); if (s) so.observe(s); });
+
+  $('yr').textContent = new Date().getFullYear();
+
+  /* Enquiry form -> WhatsApp or email */
+  var form = $('enquiry');
+  function ask(el, text){ el.setCustomValidity(text); el.reportValidity(); el.focus(); el.addEventListener('input', function(){ el.setCustomValidity(''); }, { once: true }); }
   form.addEventListener('click', function(e){
     var b = e.target.closest('button[data-via]'); if (!b) return;
     var name = $('f-name').value.trim(), msg = $('f-msg').value.trim();
-    if (!name) return need($('f-name'), 'Please enter your name');
-    if (!msg)  return need($('f-msg'), 'Please write a few lines');
-    var org = $('f-org').value.trim(), need_ = $('f-need').value;
-    var text = 'Hello Jaghit Labs,\n\nI am ' + name + (org ? ' from ' + org : '') + '.\nI need help with: ' + need_ + '.\n\n' + msg;
-    if (b.dataset.via === 'whatsapp') {
+    if (!name) return ask($('f-name'), 'Please enter your name');
+    if (!msg) return ask($('f-msg'), 'Please write a few lines');
+    var org = $('f-org').value.trim(), need = $('f-need').value;
+    var text = 'Hello Jaghit Labs,\n\nI am ' + name + (org ? ' from ' + org : '') + '.\nI need help with: ' + need + '.\n\n' + msg;
+    if (b.getAttribute('data-via') === 'whatsapp') {
       window.open('https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     } else {
-      location.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Enquiry: ' + need_ + (org ? ' (' + org + ')' : '')) + '&body=' + encodeURIComponent(text);
+      location.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Enquiry: ' + need + (org ? ' (' + org + ')' : '')) + '&body=' + encodeURIComponent(text);
     }
   });
 })();
+</script>
+
+<!-- 3D layer (Three.js). If it cannot load, the CSS environment above stays as the fallback. -->
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = innerWidth < 720;
+const envOf = () => (root.getAttribute('data-env') === 'dawn' ? 'dawn' : 'night');
+const col = (h) => new THREE.Color(h);
+const one = () => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0], 3)); return g; };
+const setBlend = (mats, additive) => mats.forEach((m) => { m.blending = additive ? THREE.AdditiveBlending : THREE.NormalBlending; m.needsUpdate = true; });
+// Soft round sprite for points
+const DOT = 'float d = length(gl_PointCoord - .5); float a = 1. - smoothstep(0., .5, d);';
+
+function makeRenderer(canvas, antialias, maxPR) {
+  try {
+    const r = new THREE.WebGLRenderer({ canvas, antialias, alpha: true, powerPreference: 'high-performance' });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPR));
+    r.setClearColor(0x000000, 0);
+    return r;
+  } catch (e) { return null; }
+}
+
+/* ---------------- Background: particle dunes, stars, rising lights ---------------- */
+function environment() {
+  const canvas = document.querySelector('.env .gl');
+  const renderer = canvas && makeRenderer(canvas, false, small ? 1 : 1.5);
+  if (!renderer) return null;
+  const PR = renderer.getPixelRatio();
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 400);
+  const look = new THREE.Vector3();
+
+  // Dunes: a grid of points whose height is animated on the GPU; it scrolls toward the camera forever.
+  const COLS = small ? 120 : 210, ROWS = small ? 72 : 120, W = small ? 80 : 130, D = 76, NEAR = 8;
+  const tp = new Float32Array(COLS * ROWS * 3);
+  for (let r = 0, i = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    tp[i++] = (c / (COLS - 1) - 0.5) * W + (Math.random() - 0.5) * 0.2;
+    tp[i++] = 0;
+    tp[i++] = NEAR - (r / (ROWS - 1)) * D;
+  }
+  const tg = new THREE.BufferGeometry();
+  tg.setAttribute('position', new THREE.BufferAttribute(tp, 3));
+  const dunes = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uFlow: { value: 0 }, uC1: { value: col('#5562F0') }, uC2: { value: col('#FFB454') }, uSize: { value: 3.3 * PR }, uA: { value: 1 } },
+    vertexShader: `
+      uniform float uTime, uFlow, uSize; varying float vH, vF;
+      float h(vec2 p){
+        return sin(p.x*.16 + uTime*.45)*.5 + sin(p.y*.21 - uTime*.32)*.45
+             + sin((p.x + p.y)*.085 + uTime*.22)*.85 + sin(p.x*.045 - p.y*.06)*1.3;
+      }
+      void main(){
+        vec3 p = position;
+        float z0 = p.z;
+        p.z = mod(z0 - ${NEAR.toFixed(1)} + uFlow, ${D.toFixed(1)}) - ${D.toFixed(1)} + ${NEAR.toFixed(1)};
+        float y = h(vec2(p.x, z0));
+        p.y = -3.4 + y;
+        vH = clamp((y + 2.6) / 5.2, 0., 1.);
+        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        gl_Position = projectionMatrix * mv;
+        float dist = -mv.z;
+        gl_PointSize = uSize * 16. / dist;
+        vF = (1. - smoothstep(34., 78., dist)) * (1. - smoothstep(${(NEAR - 4).toFixed(1)}, ${NEAR.toFixed(1)}, p.z));
+      }`,
+    fragmentShader: `
+      uniform vec3 uC1, uC2; uniform float uA; varying float vH, vF;
+      void main(){ ${DOT}
+        vec3 c = mix(uC1, uC2, smoothstep(.45, 1., vH));
+        gl_FragColor = vec4(c, a * vF * uA * (.4 + .6 * vH));
+      }`
+  });
+  scene.add(new THREE.Points(tg, dunes));
+
+  // Stars that twinkle
+  const SN = small ? 600 : 1400;
+  const sp = new Float32Array(SN * 3), sph = new Float32Array(SN), ss = new Float32Array(SN);
+  for (let i = 0; i < SN; i++) {
+    sp[i * 3] = (Math.random() - 0.5) * 340;
+    sp[i * 3 + 1] = 6 + Math.pow(Math.random(), 0.7) * 120;
+    sp[i * 3 + 2] = -130 - Math.random() * 60;
+    sph[i] = Math.random() * 6.283; ss[i] = Math.random();
+  }
+  const sg = new THREE.BufferGeometry();
+  sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  sg.setAttribute('aPh', new THREE.BufferAttribute(sph, 1));
+  sg.setAttribute('aS', new THREE.BufferAttribute(ss, 1));
+  const stars = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uPR: { value: PR }, uA: { value: 1 } },
+    vertexShader: `
+      attribute float aPh, aS; uniform float uTime, uPR; varying float vA;
+      void main(){
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+        gl_PointSize = (1.2 + aS * 2.4) * uPR;
+        vA = .3 + .7 * (.5 + .5 * sin(uTime * (.5 + aS * 1.6) + aPh));
+      }`,
+    fragmentShader: `uniform float uA; varying float vA; void main(){ ${DOT} gl_FragColor = vec4(1., .97, .92, a * vA * uA); }`
+  });
+  const starPts = new THREE.Points(sg, stars);
+  scene.add(starPts);
+
+  // Warm lights rising from the desert, like diyas
+  const MN = small ? 110 : 240;
+  const mp = new Float32Array(MN * 3), mph = new Float32Array(MN), msp = new Float32Array(MN);
+  for (let i = 0; i < MN; i++) {
+    mp[i * 3] = (Math.random() - 0.5) * 46;
+    mp[i * 3 + 1] = Math.random();
+    mp[i * 3 + 2] = 6 - Math.random() * 40;
+    mph[i] = Math.random() * 6.283; msp[i] = Math.random();
+  }
+  const mg = new THREE.BufferGeometry();
+  mg.setAttribute('position', new THREE.BufferAttribute(mp, 3));
+  mg.setAttribute('aPh', new THREE.BufferAttribute(mph, 1));
+  mg.setAttribute('aSp', new THREE.BufferAttribute(msp, 1));
+  const motes = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uPR: { value: PR }, uC: { value: col('#FFC47A') }, uA: { value: 1 } },
+    vertexShader: `
+      attribute float aPh, aSp; uniform float uTime, uPR; varying float vA;
+      void main(){
+        float H = 19.;
+        float y = mod(position.y * H + uTime * (.35 + aSp * .55), H) - 3.8;
+        vec3 p = vec3(position.x + sin(uTime * .4 + aPh) * .9, y, position.z + cos(uTime * .3 + aPh) * .7);
+        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = (4. + aSp * 7.) * uPR * 16. / -mv.z;
+        vA = smoothstep(-3.8, -1.5, y) * (1. - smoothstep(10., 15., y)) * (.55 + .45 * sin(uTime * 2.2 + aPh * 3.));
+      }`,
+    fragmentShader: `
+      uniform vec3 uC; uniform float uA; varying float vA;
+      void main(){ float d = length(gl_PointCoord - .5); float g = pow(1. - smoothstep(0., .5, d), 2.2);
+        gl_FragColor = vec4(mix(uC, vec3(1.), g * .35), g * vA * uA); }`
+  });
+  scene.add(new THREE.Points(mg, motes));
+
+  // Camera follows the pointer a little; scrolling flies you forward over the dunes.
+  const s = { mx: 0, my: 0, cx: 0, cy: 0, flow: 0 };
+  addEventListener('pointermove', (e) => { s.mx = e.clientX / innerWidth - 0.5; s.my = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  function resize() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  function update(t) {
+    const sy = scrollY, max = Math.max(1, root.scrollHeight - innerHeight), p = Math.min(1, sy / max);
+    s.flow += (sy * 0.012 - s.flow) * 0.08;
+    s.cx += (s.mx * 2.4 - s.cx) * 0.04;
+    s.cy += (-s.my * 1.2 - s.cy) * 0.04;
+    dunes.uniforms.uTime.value = t;
+    dunes.uniforms.uFlow.value = t * 1.1 + s.flow;
+    stars.uniforms.uTime.value = t;
+    motes.uniforms.uTime.value = t;
+    camera.position.set(s.cx, 2.2 + s.cy - p * 0.9, 12);
+    look.set(s.cx * 0.3, 4.1 + s.cy * 0.5 - p * 0.6, 0);
+    camera.lookAt(look);
+  }
+
+  function apply(env) {
+    const night = env === 'night';
+    dunes.uniforms.uC1.value.set(night ? '#5562F0' : '#4A52C9');
+    dunes.uniforms.uC2.value.set(night ? '#FFB454' : '#D9651A');
+    dunes.uniforms.uA.value = night ? 1 : 0.6;
+    starPts.visible = night;
+    motes.uniforms.uC.value.set(night ? '#FFC47A' : '#E2611A');
+    motes.uniforms.uA.value = night ? 1 : 0.75;
+    setBlend([dunes, motes], night);
+  }
+
+  let last = 0;
+  const minGap = small ? 1000 / 30 : 0; // phones: 30 fps is plenty behind frosted glass
+  function loop(ms) {
+    requestAnimationFrame(loop);
+    if (ms - last < minGap) return;
+    last = ms;
+    update(ms / 1000);
+    renderer.render(scene, camera);
+  }
+  const draw = () => { update(4); renderer.render(scene, camera); };
+  if (!reduce) requestAnimationFrame(loop);
+  return { apply, draw };
+}
+
+/* ---------------- Globe: "jag" = world, with light trails from Bhuj ---------------- */
+function globe() {
+  const canvas = document.querySelector('.globe');
+  const wrap = canvas && canvas.parentElement;
+  const renderer = canvas && makeRenderer(canvas, true, 2);
+  if (!renderer) return null;
+  const PR = renderer.getPixelRatio();
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 2, 0.1, 100);
+  camera.position.set(0, 0, 12);
+  const R = 3.2;
+  const world = new THREE.Group(), spin = new THREE.Group();
+  world.add(spin); scene.add(world);
+  world.rotation.set(0.42, 0, -0.12);
+  const SUN = new THREE.Vector3(0.6, 0.4, 0.75).normalize();
+  const rad = Math.PI / 180;
+  const ll = (lat, lon, r = R) => new THREE.Vector3(Math.cos(lat * rad) * Math.sin(lon * rad) * r, Math.sin(lat * rad) * r, Math.cos(lat * rad) * Math.cos(lon * rad) * r);
+  const BHUJ = [23.25, 69.67];
+  const baseY = -BHUJ[1] * rad;
+
+  // Planet body with a soft rim
+  const core = new THREE.ShaderMaterial({
+    uniforms: { uA: { value: col('#0D1238') }, uB: { value: col('#3B47C4') }, uS: { value: col('#FFB454') }, uSun: { value: SUN } },
+    vertexShader: `varying vec3 vN, vW; void main(){ vN = normalize(normalMatrix * normal); vW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `uniform vec3 uA, uB, uS, uSun; varying vec3 vN, vW;
+      void main(){ float f = pow(1. - max(dot(vN, vec3(0., 0., 1.)), 0.), 2.2); float l = max(dot(vW, uSun), 0.);
+        gl_FragColor = vec4(mix(uA, uB, f * .85) + uS * l * .1, 1.); }`
+  });
+  spin.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.985, 64, 48), core));
+
+  // Dotted surface with soft, made-up "continents" (and a bright patch around Bhuj)
+  const N = small ? 1600 : 2600, pos = [], val = [];
+  const golden = Math.PI * (3 - Math.sqrt(5)), bh = ll(BHUJ[0], BHUJ[1], 1);
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = golden * i;
+    const x = Math.cos(th) * rr, z = Math.sin(th) * rr;
+    const lat = Math.asin(y), lon = Math.atan2(x, z);
+    let n = Math.sin(lon * 2 + 0.6) * Math.cos(lat * 3) + Math.sin(lon * 3.7 - lat * 2.3) * 0.6 + Math.cos(lon * 1.3 + lat * 4.1) * 0.4;
+    const near = new THREE.Vector3(x, y, z).angleTo(bh);
+    n += 1.4 * Math.exp(-(near * near) / 0.06);
+    const land = n > 0.2;
+    if (!land && Math.random() > 0.3) continue;
+    pos.push(x * R * 1.006, y * R * 1.006, z * R * 1.006);
+    val.push(land ? 1 : 0.3);
+  }
+  const dg = new THREE.BufferGeometry();
+  dg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  dg.setAttribute('aV', new THREE.Float32BufferAttribute(val, 1));
+  const dots = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uC1: { value: col('#6F7BFF') }, uC2: { value: col('#FFC06B') }, uSun: { value: SUN }, uSize: { value: 3.2 * PR }, uA: { value: 1 } },
+    vertexShader: `attribute float aV; uniform vec3 uSun; uniform float uSize; varying float vL, vV, vF;
+      void main(){ vec3 n = normalize(position); vL = dot(normalize(mat3(modelMatrix) * n), uSun); vV = aV;
+        vF = normalize(normalMatrix * n).z;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_PointSize = uSize * (.65 + .55 * aV); }`,
+    fragmentShader: `uniform vec3 uC1, uC2; uniform float uA; varying float vL, vV, vF;
+      void main(){ ${DOT} vec3 c = mix(uC1, uC2, smoothstep(-.1, .9, vL));
+        gl_FragColor = vec4(c, a * smoothstep(-.1, .45, vF) * uA * (.22 + .78 * vV)); }`
+  });
+  spin.add(new THREE.Points(dg, dots));
+
+  // Atmosphere glow
+  const atmo = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+    uniforms: { uC: { value: col('#6F7BFF') }, uK: { value: 1.1 } },
+    vertexShader: `varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `uniform vec3 uC; uniform float uK; varying vec3 vN;
+      void main(){ float i = pow(max(.68 - dot(vN, vec3(0., 0., 1.)), 0.), 3.); gl_FragColor = vec4(uC, clamp(i * uK, 0., 1.)); }`
+  });
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.16, 64, 48), atmo));
+
+  // Glowing points (satellites, Bhuj)
+  const glows = [];
+  const glow = (c, size) => {
+    const m = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uC: { value: col(c) }, uSize: { value: size * PR }, uA: { value: 1 } },
+      vertexShader: `uniform float uSize; void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_PointSize = uSize; }`,
+      fragmentShader: `uniform vec3 uC; uniform float uA; void main(){ float d = length(gl_PointCoord - .5);
+        float core = 1. - smoothstep(0., .12, d); float halo = pow(1. - smoothstep(0., .5, d), 2.);
+        gl_FragColor = vec4(mix(uC, vec3(1.), core * .7), (halo * .7 + core) * uA); }`
+    });
+    glows.push(m); return m;
+  };
+
+  // Orbit rings with satellites
+  const ringMat = new THREE.LineBasicMaterial({ color: '#AAB4FF', transparent: true, opacity: 0.35, depthWrite: false });
+  const ring = (r, rx, ry) => {
+    const pts = new THREE.EllipseCurve(0, 0, r, r, 0, Math.PI * 2).getPoints(240).map((p) => new THREE.Vector3(p.x, p.y, 0));
+    const g = new THREE.Group(); g.rotation.set(rx, ry, 0);
+    g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), ringMat));
+    world.add(g); return g;
+  };
+  const RR1 = R * 1.38, RR2 = R * 1.6;
+  const r1 = ring(RR1, 1.3, 0.35), r2 = ring(RR2, 1.78, -0.5);
+  const sat1 = new THREE.Points(one(), glow('#FFB454', 22)); r1.add(sat1);
+  const sat2 = new THREE.Points(one(), glow('#AAB4FF', 18)); r2.add(sat2);
+
+  // Bhuj: bright marker and an expanding pulse
+  const bhujPos = ll(BHUJ[0], BHUJ[1], R * 1.012);
+  const mark = new THREE.Points(one(), glow('#FFB454', 26)); mark.position.copy(bhujPos); spin.add(mark);
+  const pulse = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uC: { value: col('#FFB454') }, uT: { value: 0 }, uSize: { value: 74 * PR }, uA: { value: 1 } },
+    vertexShader: `uniform float uSize; void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_PointSize = uSize; }`,
+    fragmentShader: `uniform vec3 uC; uniform float uT, uA; void main(){ float d = length(gl_PointCoord - .5) * 2.;
+      float r = fract(uT * .55); float ring = 1. - smoothstep(0., .07, abs(d - r)); gl_FragColor = vec4(uC, ring * (1. - r) * uA); }`
+  });
+  const pulsePt = new THREE.Points(one(), pulse); pulsePt.position.copy(bhujPos); spin.add(pulsePt);
+
+  // Light trails from Bhuj: Delhi, Mumbai, Bengaluru, Kolkata, Jaipur, Dubai, Singapore, London
+  const DEST = [[28.61, 77.21], [19.08, 72.88], [12.97, 77.59], [22.57, 88.36], [26.91, 75.79], [25.2, 55.27], [1.35, 103.82], [51.51, -0.13]];
+  const lineMat = new THREE.LineBasicMaterial({ color: '#FFB454', transparent: true, opacity: 0.22, depthWrite: false });
+  const trails = [];
+  DEST.forEach(([la, lo], k) => {
+    const a = ll(BHUJ[0], BHUJ[1], R * 1.01), b = ll(la, lo, R * 1.01);
+    const mid = a.clone().add(b).normalize().multiplyScalar(R * (1.06 + a.angleTo(b) * 0.55));
+    const P = 90, pts = new THREE.QuadraticBezierCurve3(a, mid, b).getPoints(P);
+    spin.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    const tt = new Float32Array(P + 1); for (let i = 0; i <= P; i++) tt[i] = i / P;
+    g.setAttribute('aT', new THREE.BufferAttribute(tt, 1));
+    const m = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uT: { value: 0 }, uOff: { value: (k * 0.37) % 1 }, uSp: { value: 0.22 + (k % 3) * 0.05 }, uC: { value: col('#FFD08A') }, uSize: { value: 5 * PR }, uA: { value: 1 } },
+      vertexShader: `attribute float aT; uniform float uT, uOff, uSp, uSize; varying float vA;
+        void main(){ float head = fract(uT * uSp + uOff) * 1.35; float d = head - aT;
+          vA = step(0., d) * (1. - smoothstep(0., .32, d));
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_PointSize = uSize * (.4 + vA); }`,
+      fragmentShader: `uniform vec3 uC; uniform float uA; varying float vA; void main(){ ${DOT} gl_FragColor = vec4(mix(uC, vec3(1.), vA * .3), a * vA * uA); }`
+    });
+    trails.push(m);
+    spin.add(new THREE.Points(g, m));
+  });
+
+  // Drag to spin, with a little momentum
+  let drag = 0, vel = 0, down = false, lastX = 0;
+  canvas.addEventListener('pointerdown', (e) => { down = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); canvas.classList.add('grabbing'); });
+  canvas.addEventListener('pointermove', (e) => { if (!down) return; vel = (e.clientX - lastX) * 0.008; lastX = e.clientX; drag += vel; if (reduce) draw(); });
+  const up = () => { down = false; canvas.classList.remove('grabbing'); };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.position.z = camera.aspect < 1.7 ? 14 : 13.2;
+    camera.updateProjectionMatrix();
+    if (reduce) draw();
+  }
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+
+  function update(t) {
+    if (!down) { drag += vel; vel *= 0.94; }
+    spin.rotation.y = baseY + Math.sin(t * 0.18) * 0.5 + drag;
+    world.rotation.z = -0.12 + Math.sin(t * 0.25) * 0.04;
+    const a1 = t * 0.5, a2 = -t * 0.32 + 2;
+    sat1.position.set(Math.cos(a1) * RR1, Math.sin(a1) * RR1, 0);
+    sat2.position.set(Math.cos(a2) * RR2, Math.sin(a2) * RR2, 0);
+    pulse.uniforms.uT.value = t;
+    trails.forEach((m) => { m.uniforms.uT.value = t; });
+  }
+
+  function apply(env) {
+    const night = env === 'night';
+    core.uniforms.uA.value.set(night ? '#0D1238' : '#EEE7FB');
+    core.uniforms.uB.value.set(night ? '#3B47C4' : '#B4BCFF');
+    core.uniforms.uS.value.set(night ? '#FFB454' : '#FFA060');
+    dots.uniforms.uC1.value.set(night ? '#6F7BFF' : '#3B47C4');
+    dots.uniforms.uC2.value.set(night ? '#FFC06B' : '#D9651A');
+    atmo.uniforms.uC.value.set(night ? '#6F7BFF' : '#7C8CFF');
+    atmo.uniforms.uK.value = night ? 0.85 : 0.5;
+    ringMat.color.set(night ? '#AAB4FF' : '#3B47C4'); ringMat.opacity = night ? 0.35 : 0.3;
+    lineMat.color.set(night ? '#FFB454' : '#D9651A'); lineMat.opacity = night ? 0.22 : 0.32;
+    trails.forEach((m) => m.uniforms.uC.value.set(night ? '#FFD08A' : '#D9651A'));
+    pulse.uniforms.uC.value.set(night ? '#FFB454' : '#D9651A');
+    setBlend([dots, atmo, pulse, ...trails, ...glows], night);
+  }
+
+  // Only animate while the card is on screen
+  let visible = true, running = false;
+  function loop(ms) {
+    if (!visible) { running = false; return; }
+    requestAnimationFrame(loop);
+    update(ms / 1000);
+    renderer.render(scene, camera);
+  }
+  function draw() { update(3); renderer.render(scene, camera); }
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (visible && !running && !reduce) { running = true; requestAnimationFrame(loop); }
+  }).observe(canvas);
+  wrap.classList.add('ready');
+  return { apply, draw };
+}
+
+const E = environment();
+const G = globe();
+if (E) root.classList.add('webgl');
+function applyEnv() {
+  const env = envOf();
+  if (E) { E.apply(env); if (reduce) E.draw(); }
+  if (G) { G.apply(env); if (reduce) G.draw(); }
+}
+applyEnv();
+new MutationObserver(applyEnv).observe(root, { attributes: true, attributeFilter: ['data-env'] });
 </script>
 </body>
 </html>
