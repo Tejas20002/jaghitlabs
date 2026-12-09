@@ -6,9 +6,10 @@ Home page for Jaghit Labs, a software and cloud studio in Bhuj, Kutch.
 - `classic.html`: simpler classic page (light and dark theme)
 - `spatial.html`: redirects to the home page (old link)
 - `img/`: project screenshots, and `og.jpg`, the preview image shown when the link is shared
-- `sitemap.xml`: for Google Search Console
+- `sitemap.xml` and `robots.txt`: for search engines
+- `CNAME`: tells GitHub Pages to serve the site at `jaghitlabs.com`
 
-The live address (`https://tejas20002.github.io/jaghitlabs/`) appears in the canonical link, the share tags and the business data of both pages, and in `sitemap.xml`. Change it everywhere when the site moves to its own domain.
+The site is live at https://jaghitlabs.com/ (GitHub Pages; DNS on Cloudflare). That address appears in the canonical link, the share tags and the business data of both pages, and in `sitemap.xml` and `robots.txt`.
 
 Both pages are plain HTML, CSS and JavaScript with no build step. Open either file in a browser to view it.
 
