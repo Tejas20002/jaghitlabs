@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaghit Labs · Technology for the good of all</title>
+<meta name="description" content="Jaghit Labs is a software and cloud studio in Bhuj, Kutch. We build web apps, digital forms and data systems, and run them safely on the cloud, for NGOs, small businesses and growing teams.">
+<meta name="theme-color" content="#2E3A8C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jaghit Labs · Technology for the good of all">
+<meta property="og:description" content="Web apps, digital forms, cloud and DevOps from Bhuj, Kutch. Built with care for NGOs, small businesses and growing teams.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%232E3A8C' stroke-width='2.6'/%3E%3Cpath d='M6 20h20' stroke='%232E3A8C' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M10 20a6 6 0 0 1 12 0z' fill='%23E8901C'/%3E%3Cpath d='M16 8.5v2.2M9.6 12l1.5 1.5M22.4 12l-1.5 1.5' stroke='%23E8901C' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Jaghit Labs",
+  "description": "Software development, digital forms, cloud and DevOps services.",
+  "url": "https://jaghitlabs.com",
+  "email": "tejashirani55@gmail.com",
+  "telephone": "+91-85117-08570",
+  "founder": {"@type": "Person", "name": "Tejas Jagdish Hirani"},
+  "address": {"@type": "PostalAddress", "addressLocality": "Bhuj", "addressRegion": "Gujarat", "addressCountry": "IN"},
+  "areaServed": "IN",
+  "sameAs": ["https://www.linkedin.com/in/tjhirani", "https://github.com/Tejas20002"]
+}
+</script>
+<style>
+:root{
+  --bg:#FBF8F2; --bg-2:#F3EEE3; --card:#FFFFFF; --ink:#1C1B22; --ink-2:#4B4958; --line:#E5DED0;
+  --brand:#2E3A8C; --brand-ink:#FFFFFF; --brand-soft:#E8EAF7;
+  --accent:#E8901C; --accent-ink:#9A5600; --accent-soft:#FCEAD0;
+  --shadow:0 1px 2px rgba(28,27,34,.05),0 12px 32px -12px rgba(28,27,34,.14);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12131C; --bg-2:#171925; --card:#1D1F2E; --ink:#EDEBF3; --ink-2:#AAA8BA; --line:#2C2F45;
+    --brand:#9AA6FF; --brand-ink:#12131C; --brand-soft:#232849;
+    --accent:#F2A63A; --accent-ink:#F5B65A; --accent-soft:#36281A;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12131C; --bg-2:#171925; --card:#1D1F2E; --ink:#EDEBF3; --ink-2:#AAA8BA; --line:#2C2F45;
+  --brand:#9AA6FF; --brand-ink:#12131C; --brand-soft:#232849;
+  --accent:#F2A63A; --accent-ink:#F5B65A; --accent-soft:#36281A;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;letter-spacing:-.012em;margin:0}
+p{margin:0}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:var(--brand-ink);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:16px}
+
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 28px}}
+section{padding:72px 0}
+@media (min-width:900px){section{padding:96px 0}}
+.alt{background:var(--bg-2)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:14px}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.85rem,3.6vw,2.6rem)}
+.sec-head p{margin-top:14px;color:var(--ink-2);font-size:1.08rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font:600 .96rem/1.2 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,background-color .15s ease,border-color .15s ease,filter .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand)}
+.btn svg{width:18px;height:18px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.28rem;letter-spacing:-.01em;color:var(--ink)}
+.brand svg{width:34px;height:34px;color:var(--brand);flex:none}
+.logo-sun{fill:var(--accent)}
+.logo-ray{stroke:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:.95rem}
+.nav-links a:hover{color:var(--ink)}
+.nav-links .btn{color:var(--brand-ink);padding:10px 18px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;align-items:center;justify-content:center;color:var(--ink);cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav-links{display:none;position:absolute;left:0;right:0;top:66px;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 18px;box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 4px;font-size:1.02rem;border-bottom:1px solid var(--line)}
+  .nav-links .btn{margin-top:14px;border-bottom:0}
+}
+
+/* Hero */
+.hero{position:relative;padding:64px 0 56px;overflow:hidden;
+  background:
+    radial-gradient(640px circle at 88% 0%,var(--accent-soft),transparent 62%),
+    radial-gradient(560px circle at 0% 100%,var(--brand-soft),transparent 60%)}
+@media (min-width:900px){.hero{padding:96px 0 80px}}
+.hero-grid{display:grid;gap:44px;align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.2fr .8fr;gap:56px}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.86rem;color:var(--ink-2);margin-bottom:22px}
+.pill b{display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:2px 10px;font-weight:600;font-size:.78rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem)}
+.hero h1 em{font-style:italic;color:var(--brand)}
+.hero .lead{margin-top:20px;font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink-2);max-width:58ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+.meaning{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow);position:relative}
+.meaning::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--brand),var(--accent))}
+.meaning .script{font-family:"Noto Sans Gujarati","Gujarati Sangam MN","Shruti",sans-serif;font-size:clamp(2.6rem,5vw,3.3rem);line-height:1.2;color:var(--brand);font-weight:600}
+.meaning .script-2{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",sans-serif;font-size:1.25rem;color:var(--ink-2);margin-top:2px}
+.meaning .pron{margin-top:14px;font-size:.92rem;color:var(--ink-2)}
+.meaning .pron i{font-style:normal;font-weight:600;color:var(--ink)}
+.meaning .def{margin-top:6px;font-family:Fraunces,Georgia,serif;font-size:1.22rem;line-height:1.4}
+.meaning hr{border:0;border-top:1px dashed var(--line);margin:20px 0}
+.meaning .promise{color:var(--ink-2);font-size:.98rem}
+.facts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.facts li{display:flex;align-items:center;gap:10px;font-size:.93rem;font-weight:500}
+.facts svg{width:18px;height:18px;color:var(--accent);flex:none}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
+@media (min-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:72px}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.stat strong{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--brand);line-height:1.1}
+.stat span{display:block;margin-top:6px;font-size:.9rem;color:var(--ink-2);line-height:1.45}
+
+/* Cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.card:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));box-shadow:var(--shadow);transform:translateY(-2px)}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.ico svg{width:24px;height:24px}
+.card h3{font-size:1.3rem}
+.card p{margin-top:10px;color:var(--ink-2);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding:0;list-style:none}
+.tags li{font-size:.78rem;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:var(--ink-2)}
+.alt .tags li{background:var(--bg)}
+
+/* Audience */
+.aud{display:grid;gap:18px}
+@media (min-width:900px){.aud{grid-template-columns:repeat(3,1fr)}}
+.aud .card{border-top:4px solid var(--accent)}
+.aud .card:nth-child(2){border-top-color:var(--brand)}
+.aud .card:nth-child(3){border-top-color:color-mix(in srgb,var(--brand) 50%,var(--accent))}
+.aud ul{margin:14px 0 0;padding-left:18px;color:var(--ink-2);font-size:.95rem}
+.aud li{margin-top:4px}
+.aud .note{margin-top:16px;display:inline-block;font-size:.84rem;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);padding:5px 12px;border-radius:999px}
+
+/* Process */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
+@media (min-width:980px){.steps{grid-template-columns:repeat(5,1fr);gap:18px}}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;counter-increment:s}
+.step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font:600 1rem/1 Inter,sans-serif;margin-bottom:16px}
+.step h3{font-size:1.18rem}
+.step p{margin-top:8px;font-size:.94rem;color:var(--ink-2)}
+@media (min-width:980px){
+  .step:not(:last-child)::after{content:"";position:absolute;top:43px;right:-19px;width:20px;height:2px;background:var(--line)}
+}
+.pay-note{margin-top:26px;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;color:var(--ink-2);font-size:.95rem}
+.pay-note svg{width:22px;height:22px;color:var(--accent);flex:none;margin-top:1px}
+.pay-note b{color:var(--ink)}
+
+/* Work */
+.work .card h3{font-size:1.2rem}
+.work .kind{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px}
+.g4{grid-template-columns:1fr}
+@media (min-width:640px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Projects */
+.projects{--scr:var(--card);--scr-2:color-mix(in srgb,var(--ink) 4%,transparent);--scr-line:var(--line);--ink-3:color-mix(in srgb,var(--ink-2) 72%,transparent);--ok:#059669}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .projects{--ok:#34D399}}
+:root[data-theme="dark"] .projects{--ok:#34D399}
+.projects .kind{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+.feats{display:grid;gap:22px}
+.feat{display:grid;gap:4px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+@media (min-width:900px){
+  .feat{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:8px;align-items:center}
+  .feat.flip{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .feat.flip .vis{order:2}
+}
+.vis{position:relative;aspect-ratio:16/11;border-radius:18px;overflow:hidden;container-type:inline-size;
+  background:radial-gradient(110% 90% at 10% 0%,var(--brand-soft),transparent 62%),radial-gradient(90% 80% at 100% 100%,var(--accent-soft),transparent 62%),var(--bg-2)}
+.shot{position:absolute;margin:0;border-radius:10px;overflow:hidden;background:var(--scr);box-shadow:0 26px 50px -24px rgba(20,18,40,.5),0 0 0 1px var(--scr-line)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.bar{display:flex;align-items:center;gap:5px;height:22px;padding:0 9px;background:var(--scr);border-bottom:1px solid var(--scr-line)}
+.bar i{width:7px;height:7px;border-radius:50%;background:#FF5F57}
+.bar i+i{background:#FEBC2E}.bar i+i+i{background:#28C840}
+.bar span{flex:1;margin-right:26px;text-align:center;font-size:10px;font-weight:500;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s1{left:5%;top:7%;width:76%}
+.s2{right:4%;bottom:7%;width:55%}
+.feat-txt{padding:16px 14px 18px}
+@media (min-width:900px){.feat-txt{padding:22px 28px 22px 20px}.flip .feat-txt{padding:22px 20px 22px 28px}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.state{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;color:var(--ink-2);padding:3px 10px 3px 9px;border-radius:999px;border:1px solid var(--line)}
+.state i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.feat-txt h3{margin-top:14px;font-size:clamp(1.45rem,2.4vw,1.85rem)}
+.feat-txt>p{margin-top:10px;color:var(--ink-2)}
+.points{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+.points li{display:flex;gap:10px;font-size:.95rem;color:var(--ink-2);line-height:1.5}
+.points svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--ok)}
+.points b{color:var(--ink);font-weight:600}
+.feat-txt .tags{margin-bottom:0}
+.feat-txt .btn{margin-top:20px}
+.more{margin-top:22px}
+.more .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.more .ico{margin-bottom:0}
+.more .card h3{font-size:1.2rem}
+.card-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.92rem;font-weight:600;color:var(--brand);text-decoration:none}
+.card-link svg{width:16px;height:16px}
+.card-link:hover{text-decoration:underline}
+.gh-more{margin-top:26px;text-align:center}
+
+/* Dashboard mock (decorative) */
+.dash{left:5%;top:8%;width:84%;font-size:clamp(6px,1.5cqw,10.5px)}
+.d-body{display:grid;grid-template-columns:3.6em minmax(0,1fr);aspect-ratio:16/10}
+.d-side{display:flex;flex-direction:column;gap:.9em;padding:1.2em .9em;border-right:1px solid var(--scr-line)}
+.d-side b{width:1.9em;height:1.9em;border-radius:.6em;background:linear-gradient(160deg,#FFB454,#D9651A);margin-bottom:.5em}
+.d-side span{height:.55em;border-radius:.3em;background:var(--scr-line)}
+.d-side .on{background:var(--brand)}
+.d-main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.9em;padding:1.1em;min-width:0}
+.d-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
+.d-tiles div{padding:.75em .85em;border-radius:.8em;background:var(--scr-2);border:1px solid var(--scr-line);min-width:0}
+.d-tiles small{display:block;font-size:.85em;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-tiles strong{display:block;font:700 1.55em/1.25 Inter,system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.d-tiles em{display:block;font-style:normal;font-size:.8em;color:var(--ok);white-space:nowrap}
+.d-chart{display:flex;align-items:flex-end;gap:3.5%;padding:.9em 1em 0;border-radius:.8em;background:var(--scr-2);border:1px solid var(--scr-line);min-height:0}
+.d-chart i{flex:1;height:var(--h);border-radius:.3em .3em 0 0;background:linear-gradient(180deg,var(--brand),color-mix(in srgb,var(--brand) 25%,transparent))}
+.d-chart i.hi{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
+.d-rows{list-style:none;padding:0;margin:0;display:grid;gap:.5em}
+.d-rows li{display:flex;align-items:center;gap:.7em;font-size:.95em;color:var(--ink-2);white-space:nowrap;overflow:hidden}
+.d-rows i{flex:none;width:.65em;height:.65em;border-radius:50%;background:#34D399}
+.d-rows i.warn{background:#FBBF24}.d-rows i.bad{background:#F87171}
+.d-rows span{margin-left:auto;color:var(--ink-3)}
+.demo{position:absolute;top:2.9em;right:1em;font-size:.8em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.toast{position:absolute;right:3.5%;bottom:6%;display:flex;align-items:center;gap:1em;padding:1em 1.3em 1em 1em;border-radius:1.2em;
+  font-size:clamp(7px,1.6cqw,11px);background:var(--scr);box-shadow:0 22px 44px -20px rgba(20,18,40,.5),0 0 0 1px var(--scr-line)}
+.t-ico{flex:none;width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(160deg,#FFB454,#D9651A)}
+.toast b{display:block;font-size:1.15em;color:var(--ink)}
+.toast small{display:block;margin-top:.15em;font-size:.95em;color:var(--ink-3)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;padding:0;list-style:none}
+.stack li{font-size:.86rem;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.stack-label{margin-top:44px;font-size:.84rem;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.1em}
+
+/* Founder */
+.founder{display:grid;gap:36px;align-items:start}
+@media (min-width:900px){.founder{grid-template-columns:300px 1fr;gap:56px}}
+.avatar{width:180px;height:180px;border-radius:50%;background:linear-gradient(140deg,var(--brand),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font:600 3.6rem/1 Fraunces,Georgia,serif;box-shadow:var(--shadow);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.founder-name{margin-top:20px;font-family:Fraunces,Georgia,serif;font-size:1.4rem;font-weight:600}
+.founder-role{color:var(--ink-2);font-size:.95rem}
+.founder-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.founder-links .btn{padding:9px 16px;font-size:.9rem}
+.founder-text h2{font-size:clamp(1.7rem,3.2vw,2.3rem)}
+.founder-text p{margin-top:16px;color:var(--ink-2);font-size:1.05rem}
+.founder-text p.big{font-family:Fraunces,Georgia,serif;color:var(--ink);font-size:1.3rem;line-height:1.45}
+.creds{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+@media (min-width:640px){.creds{grid-template-columns:1fr 1fr}}
+.creds li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.94rem}
+.creds svg{width:20px;height:20px;color:var(--brand);flex:none;margin-top:2px}
+
+/* Promise */
+.promise-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.promise-grid .card{padding:24px}
+.promise-grid .num{font-family:Fraunces,Georgia,serif;font-size:1rem;font-weight:600;color:var(--accent-ink)}
+.promise-grid h3{font-size:1.2rem;margin-top:6px}
+
+/* Contact */
+.contact{display:grid;gap:36px}
+@media (min-width:900px){.contact{grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}}
+.contact h2{font-size:clamp(1.9rem,3.8vw,2.7rem)}
+.contact .lead{margin-top:16px;color:var(--ink-2);font-size:1.08rem}
+.c-list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.c-list a,.c-list div{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:border-color .15s ease}
+.c-list a:hover{border-color:var(--brand)}
+.c-list .ico{margin:0;width:42px;height:42px;flex:none}
+.c-list small{display:block;color:var(--ink-2);font-size:.8rem}
+.c-list strong{font-weight:600;font-size:.98rem;word-break:break-word}
+form.enq{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+form.enq h3{font-size:1.35rem}
+form.enq .hint{margin-top:6px;color:var(--ink-2);font-size:.92rem}
+.field{margin-top:18px}
+.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
+.field label span{font-weight:400;color:var(--ink-2)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
+.two{display:grid;gap:0 14px}
+@media (min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.form-actions .btn{flex:1 1 180px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:40px 0 48px}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
+.foot .tag{margin-top:8px;color:var(--ink-2);font-size:.92rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 24px}
+.foot nav a{text-decoration:none;color:var(--ink-2);font-size:.92rem}
+.foot nav a:hover{color:var(--ink)}
+.legal{margin-top:28px;font-size:.84rem;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    <path d="M6 20h20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <path class="logo-sun" d="M10 20a6 6 0 0 1 12 0z"/>
+    <path class="logo-ray" d="M16 8.5v2.2M9.6 12l1.5 1.5M22.4 12l-1.5 1.5" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><path d="M14 14h2.5v2.5M20 14v.01M17.5 20H20v-2.5M14 17.5V20"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4"/><path d="M10.9 12.6L19 4.5M15.5 8l2.5 2.5M13.4 10.1l1.8 1.8"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 2.6v5.4c0 4.4-3 7.9-7 9-4-1.1-7-4.6-7-9V6.1z"/><path d="M9 12l2.2 2.2L15.5 10"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Jaghit Labs home">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      Jaghit Labs
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How we work</a>
+      <a href="#projects">Projects</a>
+      <a href="#work">Experience</a>
+      <a href="#about">About</a>
+      <a class="btn btn-primary" href="#contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><b>Bhuj, Kutch</b> Software &amp; cloud studio</span>
+        <h1>Technology for the <em>good of all.</em></h1>
+        <p class="lead">Jaghit Labs builds web apps, digital forms and data systems, and keeps them running safely on the cloud, for NGOs, small businesses and growing teams. Honest work, explained simply, from people who care how it turns out.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">Start a project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#services">See what we do</a>
+        </div>
+      </div>
+
+      <aside class="meaning" aria-label="What Jaghit means">
+        <div class="script" lang="gu">જગહિત</div>
+        <div class="script-2" lang="hi">जगहित</div>
+        <p class="pron"><i>jag</i> (world) + <i>hit</i> (good, welfare)</p>
+        <p class="def">“The welfare of the world; doing good for everyone.”</p>
+        <hr>
+        <p class="promise">Our name is our promise. Every system we build should make someone’s work easier, and their day a little better.</p>
+        <ul class="facts">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Built in Kutch, serving clients across India</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free first consultation</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Fixed, written quotes before work starts</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>3 years</strong><span>running production systems on AWS</span></div>
+      <div class="stat"><strong>4 apps</strong><span>moved from DigitalOcean to AWS, fully automated</span></div>
+      <div class="stat"><strong>3 languages</strong><span>Gujarati, Hindi and English</span></div>
+      <div class="stat"><strong>1 contact</strong><span>you talk to the person who builds your system</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What we do</span>
+      <h2>From the first form to the last server, handled with care.</h2>
+      <p>We build the software, set up where it lives, and stay around to look after it. One team, start to finish.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6v3H9z"/><path d="M15 5h2.5A1.5 1.5 0 0 1 19 6.5v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-13A1.5 1.5 0 0 1 6.5 5H9"/><path d="M8.5 13.5l2.4 2.4 4.6-4.8"/></svg></div>
+        <h3>Digital forms &amp; data systems</h3>
+        <p>Turn paper registers and scattered Excel sheets into simple online forms, with approvals, photos, reports and one-click exports. Made for field teams, in Gujarati and English.</p>
+        <ul class="tags"><li>Forms</li><li>Approvals</li><li>Reports</li><li>Excel / PDF</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></div>
+        <h3>Web applications</h3>
+        <p>Custom portals, dashboards, admin panels and REST APIs that fit the way your team actually works. Built with automated tests, so they stay safe to change and upgrade.</p>
+        <ul class="tags"><li>Laravel</li><li>Livewire</li><li>Angular</li><li>Python</li><li>REST APIs</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9 4.75 4.75 0 0 1 17.5 18.5z"/><path d="M12 11v5M9.8 13.2L12 11l2.2 2.2"/></svg></div>
+        <h3>Cloud &amp; DevOps</h3>
+        <p>AWS setup and migrations, infrastructure as code, and CI/CD pipelines that test and deploy every change automatically. Fewer late-night surprises.</p>
+        <ul class="tags"><li>AWS</li><li>Terraform</li><li>GitHub Actions</li><li>GitLab CI</li><li>Docker</li><li>Kubernetes</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.6"/><path d="M8 7.25h.01M8 16.75h.01M12 7.25h4M12 16.75h4"/></svg></div>
+        <h3>Hosting &amp; care plans</h3>
+        <p>We host and look after your app or website: daily backups, SSL, security updates, monitoring, and a real person to call when something needs fixing.</p>
+        <ul class="tags"><li>Backups</li><li>SSL</li><li>Monitoring</li><li>Grafana</li><li>Support</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg></div>
+        <h3>Cloud &amp; app security</h3>
+        <p>Cloud access limited to exactly what is needed, with no stored keys. One secure login for all your tools, two-factor login, user roles, and regular checks for open ports and public files.</p>
+        <ul class="tags"><li>AWS IAM</li><li>SSO</li><li>Two-factor</li><li>Security Hub</li><li>Tailscale</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>Websites</h3>
+        <p>Fast, clear websites for organisations and businesses: easy to update, mobile-friendly, and found on Google.</p>
+        <ul class="tags"><li>Responsive</li><li>SEO basics</li><li>Fast hosting</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE HELP -->
+<section class="alt" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Who we help</span>
+      <h2>Good work deserves good tools.</h2>
+    </div>
+    <div class="aud">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+        <h3>NGOs &amp; trusts</h3>
+        <p>Spend less time on registers and reports, and more time with the people you serve.</p>
+        <ul>
+          <li>Beneficiary and project records</li>
+          <li>Field data with photos and location</li>
+          <li>Funder-ready reports in minutes</li>
+        </ul>
+        <span class="note">Special pricing for registered NGOs</span>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5l1.6-5h12.8L20 9.5"/><path d="M4 9.5h16v1a3 3 0 0 1-5.33 1.9A3 3 0 0 1 12 13.5a3 3 0 0 1-2.67-1.1A3 3 0 0 1 4 10.5z"/><path d="M5.5 13v7h13v-7M10 20v-4h4v4"/></svg></div>
+        <h3>Small &amp; growing businesses</h3>
+        <p>Look professional online and stop running the business on WhatsApp and notebooks.</p>
+        <ul>
+          <li>Websites and customer portals</li>
+          <li>Billing, stock and internal tools</li>
+          <li>Safe hosting with support</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg></div>
+        <h3>Startups &amp; software teams</h3>
+        <p>Ship faster and sleep better, with cloud and release automation done properly.</p>
+        <ul>
+          <li>Migrations to AWS</li>
+          <li>CI/CD pipelines and GitOps</li>
+          <li>Security checks, logging and dashboards</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How we work</span>
+      <h2>Clear steps. No surprises.</h2>
+      <p>You always know what is being built, what it costs and when it will be ready.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>Listen</h3><p>A free first call or visit. We learn how you work today, even if it’s all on paper.</p></li>
+      <li class="step"><h3>Plan</h3><p>A written scope, a fixed quote and a timeline, agreed before any work starts.</p></li>
+      <li class="step"><h3>Build</h3><p>You see working progress every week and give feedback as we go.</p></li>
+      <li class="step"><h3>Launch &amp; train</h3><p>We set everything up, train your team and leave a simple user guide.</p></li>
+      <li class="step"><h3>Care</h3><p>An optional monthly plan for hosting, backups, updates and support.</p></li>
+    </ol>
+    <div class="pay-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h3"/></svg>
+      <p><b>Pay as you see progress.</b> Projects are split into milestones, so you pay in parts as each stage is delivered, never everything up front.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="alt projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Projects</span>
+      <h2>Things we’ve built.</h2>
+      <p>Websites, products and tools we designed, built and run ourselves. Have a look around.</p>
+    </div>
+
+    <div class="feats">
+      <article class="feat">
+        <div class="vis">
+          <figure class="shot s1">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>kfffdt.org.in</span></div>
+            <img src="img/kfffdt-home.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Home page of the new KFFFDT website: a wide aerial photo of a full water tank in Kutch, with the trust's impact numbers below.">
+          </figure>
+          <figure class="shot s2">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Explore in 3D</span></div>
+            <img src="img/kfffdt-3d.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="The Explore in 3D page: a 3D map of Kutch with pins for the trust's water, fodder, forest and animal health work.">
+          </figure>
+        </div>
+        <div class="feat-txt">
+          <div class="meta"><span class="kind">NGO website</span><span class="state"><i></i>Preview ready</span></div>
+          <h3>A new website for KFFFDT, Bhuj</h3>
+          <p>Kutch Fodder Fruit &amp; Forest Development Trust works on water, fodder, forests and animal health across Kutch. We rebuilt their 14-page WordPress site as a fast, light website that loads well even on village mobile networks.</p>
+          <ul class="points">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Explore in 3D:</b> a 3D map of Kutch made from NASA terrain data, showing 958 villages and 177 of the trust’s project sites.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Program pages, photo gallery, updates and a short story video for donors and funders.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Plain HTML and CSS: no plugins to update and nothing to hack.</span></li>
+          </ul>
+          <ul class="tags"><li>HTML &amp; CSS</li><li>Three.js</li><li>Python</li><li>GitHub Pages</li></ul>
+          <a class="btn btn-ghost" href="https://tejas20002.github.io/kfffdt/" target="_blank" rel="noopener">See the preview <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </div>
+      </article>
+
+      <article class="feat flip">
+        <div class="vis">
+          <div class="shot dash" aria-hidden="true">
+            <div class="bar"><i></i><i></i><i></i><span>DevOps Dashboard</span></div>
+            <div class="d-body">
+              <div class="d-side"><b></b><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="d-main">
+                <div class="d-tiles">
+                  <div><small>Cost this month</small><strong>$1,284</strong><em>12% lower</em></div>
+                  <div><small>Waste found</small><strong>$212/mo</strong><em>9 idle items</em></div>
+                  <div><small>Uptime</small><strong>99.98%</strong><em>24 of 24 up</em></div>
+                </div>
+                <div class="d-chart">
+                  <i style="--h:42%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:50%"></i><i style="--h:46%"></i><i style="--h:58%"></i><i style="--h:52%"></i><i style="--h:49%"></i><i class="hi" style="--h:88%"></i><i style="--h:56%"></i><i style="--h:47%"></i><i style="--h:44%"></i><i style="--h:41%"></i>
+                </div>
+                <ul class="d-rows">
+                  <li><i></i>api · HTTPS check<span>200 · 182 ms</span></li>
+                  <li><i class="warn"></i>Unattached EBS volume<span>Waste</span></li>
+                  <li><i class="bad"></i>Port 22 open to the world<span>High</span></li>
+                </ul>
+              </div>
+            </div>
+            <span class="demo">Sample data</span>
+          </div>
+          <div class="toast" aria-hidden="true"><span class="t-ico">!</span><div><b>Cost spike on EC2</b><small>+38% vs 7-day average · sent to Slack</small></div></div>
+        </div>
+        <div class="feat-txt">
+          <div class="meta"><span class="kind">Our product</span><span class="state"><i></i>Built in-house</span></div>
+          <h3>DevOps Dashboard for AWS</h3>
+          <p>One screen where a team can see its whole AWS setup: every server, database and bucket, the daily bill, money being wasted, security gaps and uptime.</p>
+          <ul class="points">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Finds idle servers, unused disks and spare IPs, shows how much you would save, and tracks cost by service and team.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Daily checks for open ports, public or unencrypted storage and users without two-factor login, plus AWS Security Hub and GuardDuty alerts on email and Slack.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Team roles and two-factor login. It reads AWS through a read-only role, so no secret keys are ever stored.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Tested and security-reviewed:</b> 261 automated tests, dependency audits and secret scans run on every change.</span></li>
+          </ul>
+          <ul class="tags"><li>Laravel 12</li><li>Livewire</li><li>AWS SDK</li><li>GitHub Actions</li></ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid more">
+      <article class="card">
+        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-qr"/></svg></div><span class="kind">University app</span></div>
+        <h3>Hostel gate pass</h3>
+        <p>RK University’s hostel leave app, in use since 2022. The student applies, the parent and then the rector approve, and a one-time QR code is scanned at exit and entry. It also has Google sign-in, push notifications and an admin panel.</p>
+        <ul class="tags"><li>Laravel</li><li>OAuth2</li><li>Firebase</li><li>QR codes</li></ul>
+      </article>
+      <article class="card">
+        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><span class="kind">Chat automation</span></div>
+        <h3>Rcher chatbots</h3>
+        <p>An auto-reply and chatbot service for WhatsApp, Telegram, SMS and Signal. Businesses set simple keyword rules to build their own chatbots and welcome messages.</p>
+        <ul class="tags"><li>WhatsApp</li><li>Telegram</li><li>SMS</li><li>Signal</li></ul>
+      </article>
+      <article class="card">
+        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></div><span class="kind">Security</span></div>
+        <h3>Scutum passwordless login</h3>
+        <p>A passwordless login and identity system. People sign in with one-time codes and secure tokens, so there are no passwords to forget or steal.</p>
+        <ul class="tags"><li>OTP</li><li>Tokens</li><li>Identity</li></ul>
+      </article>
+      <article class="card">
+        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-link"/></svg></div><span class="kind">Product</span></div>
+        <h3>ETUS link shortener</h3>
+        <p>A web and mobile link shortener with public, private and password-protected links and custom subdomains.</p>
+        <ul class="tags"><li>Web</li><li>Mobile</li><li>Custom domains</li></ul>
+      </article>
+      <article class="card">
+        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-key"/></svg></div><span class="kind">Open source</span></div>
+        <h3>Safe SSH key maker</h3>
+        <p>A small web tool that creates SSH keys inside a locked-down container: no admin rights, read-only, and keys kept only in memory.</p>
+        <ul class="tags"><li>Docker</li><li>Python</li><li>OpenSSH</li></ul>
+        <a class="card-link" href="https://github.com/Tejas20002/ssh-keygen-web" target="_blank" rel="noopener">View the code <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </article>
+      <article class="card">
+        <div class="row"><div class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><span class="kind">Automation</span></div>
+        <h3>Certificate pin sync</h3>
+        <p>A scheduled script that reads the live TLS certificate pin and updates it in Firebase, so two mobile apps keep connecting securely after every certificate renewal.</p>
+        <ul class="tags"><li>Bash</li><li>OpenSSL</li><li>Firebase</li><li>cron</li></ul>
+      </article>
+    </div>
+    <p class="gh-more"><a class="btn btn-ghost" href="https://github.com/Tejas20002" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-code"/></svg>See more on GitHub</a></p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Experience</span>
+      <h2>Work behind Jaghit Labs.</h2>
+      <p>Cloud, security and software work our founder has delivered for employers and clients.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="kind">Cloud migration</div>
+        <h3>Four production apps moved to AWS</h3>
+        <p>Moved four education and transport platforms from DigitalOcean to Amazon ECS, with all infrastructure written in Terraform. Every code push builds a Docker image, pushes it to Amazon ECR and redeploys, and the same pipeline now runs a fifth app.</p>
+        <ul class="tags"><li>AWS ECS</li><li>Terraform</li><li>GitHub Actions</li><li>Docker</li></ul>
+      </article>
+      <article class="card">
+        <div class="kind">Cloud security</div>
+        <h3>A nonprofit moved to a new AWS account</h3>
+        <p>Moved a nonprofit’s production backend and CMS servers to a new AWS account and planned the DNS cutover. Full-access permissions were replaced with a least-privilege role, so the servers need no access keys at all.</p>
+        <ul class="tags"><li>EC2</li><li>IAM</li><li>S3</li><li>Cloudflare</li></ul>
+      </article>
+      <article class="card">
+        <div class="kind">App upgrade</div>
+        <h3>Laravel 8 to 13, without breaking it</h3>
+        <p>Upgraded a production Laravel 8 app to Laravel 13 and PHP 8.3 one version at a time, protected by 141 new automated tests, and fixed the hidden bugs the upgrade uncovered.</p>
+        <ul class="tags"><li>Laravel</li><li>PHP 8.3</li><li>PHPUnit</li><li>Playwright</li></ul>
+      </article>
+      <article class="card">
+        <div class="kind">Kubernetes &amp; GitOps</div>
+        <h3>Deployments that sync from Git</h3>
+        <p>An Amazon EKS cluster built with Terraform, with apps packaged in Helm and kept in sync with Git by ArgoCD, so a reviewed change is the only way anything reaches production.</p>
+        <ul class="tags"><li>EKS</li><li>Terraform</li><li>Helm</li><li>ArgoCD</li></ul>
+      </article>
+      <article class="card">
+        <div class="kind">Security</div>
+        <h3>Single sign-on for a client team</h3>
+        <p>Deployed a self-hosted Authentik identity provider, so the client’s team signs in once to reach all of their tools.</p>
+        <ul class="tags"><li>Authentik</li><li>SSO</li><li>Linux</li><li>Nginx</li></ul>
+      </article>
+      <article class="card">
+        <div class="kind">Monitoring</div>
+        <h3>Logs and dashboards in one place</h3>
+        <p>Central logging and monitoring dashboards with Grafana, Loki and Promtail, so problems are spotted and fixed before users notice.</p>
+        <ul class="tags"><li>Grafana</li><li>Loki</li><li>Promtail</li></ul>
+      </article>
+    </div>
+
+    <p class="stack-label">Tools we work with</p>
+    <ul class="stack">
+      <li>AWS</li><li>Terraform</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>ArgoCD</li><li>GitHub Actions</li><li>GitLab CI</li><li>Laravel</li><li>Livewire</li><li>PHP</li><li>Angular</li><li>Python</li><li>JavaScript</li><li>Tailwind CSS</li><li>Bash</li><li>MySQL</li><li>PostgreSQL</li><li>Redis</li><li>Firebase</li><li>Nginx</li><li>Cloudflare</li><li>Grafana</li><li>Security Hub</li><li>GuardDuty</li><li>Playwright</li><li>Linux</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="alt" id="about">
+  <div class="wrap founder">
+    <div>
+      <!-- To use a photo: put photo.jpg next to this file and replace "TH" with <img src="photo.jpg" alt="Tejas Hirani"> -->
+      <div class="avatar" aria-hidden="true">TH</div>
+      <div class="founder-name">Tejas Jagdish Hirani</div>
+      <div class="founder-role">Founder, Jaghit Labs · Bhuj, Kutch</div>
+      <div class="founder-links">
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/tjhirani" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Tejas20002" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="founder-text">
+      <span class="eyebrow">About us</span>
+      <h2>Hello, I’m Tejas.</h2>
+      <p class="big">I started Jaghit Labs to bring dependable technology to the people doing good work around me: NGOs, local businesses and growing teams.</p>
+      <p>I’m a DevOps engineer and full-stack developer from Bhuj. For the past three years I’ve run production systems on AWS: migrating apps, automating releases with CI/CD, limiting who can access what, and keeping servers healthy and monitored. Alongside that, I build and upgrade web apps in Laravel, Angular, Livewire and Python, with automated tests that keep them safe to change.</p>
+      <p>I finished my B.Tech in Computer Engineering while working full-time, and I’ve taught PHP and Laravel to students. When you work with Jaghit Labs, you talk directly to the person who designs, builds and runs your system.</p>
+      <ul class="creds">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>B.Tech, Computer Engineering</b><br>RK University, Rajkot</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Diploma, Computer Engineering</b><br>RK University, Rajkot</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>3 years in DevOps</b><br>AWS, Terraform, Kubernetes, CI/CD</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Developer &amp; trainer</b><br>Laravel, PHP, Angular, Python</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Cloud security</b><br>Least-privilege IAM, SSO, Security Hub, GuardDuty</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Open-source contributor</b><br>Public code on GitHub</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section id="promise">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Our promise</span>
+      <h2>Seva in every line of code.</h2>
+      <p>The values that come with every project, big or small.</p>
+    </div>
+    <div class="promise-grid">
+      <article class="card"><div class="num">01</div><h3>Work that helps</h3><p>We say yes to projects that make a real difference, and build them as if they were for our own family.</p></article>
+      <article class="card"><div class="num">02</div><h3>Honest pricing</h3><p>A written quote before we start, milestone payments, and no surprise bills.</p></article>
+      <article class="card"><div class="num">03</div><h3>Your data is yours</h3><p>Hosting and domains are in your name. Your data stays private and is never sold or reused.</p></article>
+      <article class="card"><div class="num">04</div><h3>Explained simply</h3><p>No jargon. We explain in Gujarati, Hindi or English, and train your team until they feel at home.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="alt" id="contact">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h2>Let’s build something good.</h2>
+      <p class="lead">Tell us about your paper forms, your website, or the server that keeps going down. The first conversation is free, and you’ll hear back within one working day.</p>
+      <ul class="c-list">
+        <li><a href="https://wa.me/918511708570" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.2 9.3c.2 2.4 2.6 4.9 5.2 5.4l1.1-1.2-1.7-.9-.8.6c-.9-.4-1.9-1.4-2.3-2.3l.6-.8-.9-1.7z"/></svg></span>
+          <span><small>WhatsApp or call</small><strong>+91 85117 08570</strong></span></a></li>
+        <li><a href="mailto:tejashirani55@gmail.com">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span>
+          <span><small>Email</small><strong>tejashirani55@gmail.com</strong></span></a></li>
+        <li><div>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+          <span><small>Based in</small><strong>Bhuj, Kutch, Gujarat</strong><small>On-site in Kutch, remote across India</small></span></div></li>
+      </ul>
+    </div>
+
+    <form class="enq" id="enquiry" novalidate>
+      <h3>Tell us what you need</h3>
+      <p class="hint">Fill this in and send it on WhatsApp or by email. Nothing is stored on this website.</p>
+      <div class="two">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-org">Organisation <span>(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
+      </div>
+      <div class="field">
+        <label for="f-need">What do you need help with?</label>
+        <select id="f-need" name="need">
+          <option>Digital forms &amp; data system</option>
+          <option>Web application</option>
+          <option>Cloud &amp; DevOps</option>
+          <option>Hosting &amp; care plan</option>
+          <option>Cloud &amp; app security</option>
+          <option>Website</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-msg">A few lines about it</label><textarea id="f-msg" name="msg" required placeholder="For example: we fill 6 paper forms in the field every day and want them on mobile, with monthly reports."></textarea></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="button" data-via="whatsapp">Send on WhatsApp</button>
+        <button class="btn btn-ghost" type="button" data-via="email">Send by email</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Jaghit Labs</a>
+        <p class="tag">Technology for the good of all.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#how">How we work</a>
+        <a href="#projects">Projects</a>
+        <a href="#work">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <p class="legal">© <span id="yr">2026</span> Jaghit Labs, a sole proprietorship of Tejas Jagdish Hirani · Bhuj, Kutch, Gujarat, India</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CONTACT = { whatsapp: '918511708570', email: 'tejashirani55@gmail.com' };
+
+  // Mobile menu
+  var btn = document.querySelector('.menu-btn'), links = document.getElementById('nav-links');
+  btn.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  links.addEventListener('click', function(e){
+    if (e.target.closest('a')) { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Enquiry form -> WhatsApp or email
+  var form = document.getElementById('enquiry');
+  function $(id){ return document.getElementById(id); }
+  function need(el, text){ el.setCustomValidity(text); el.reportValidity(); el.focus(); el.addEventListener('input', function(){ el.setCustomValidity(''); }, { once: true }); }
+  form.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-via]'); if (!b) return;
+    var name = $('f-name').value.trim(), msg = $('f-msg').value.trim();
+    if (!name) return need($('f-name'), 'Please enter your name');
+    if (!msg)  return need($('f-msg'), 'Please write a few lines');
+    var org = $('f-org').value.trim(), need_ = $('f-need').value;
+    var text = 'Hello Jaghit Labs,\n\nI am ' + name + (org ? ' from ' + org : '') + '.\nI need help with: ' + need_ + '.\n\n' + msg;
+    if (b.dataset.via === 'whatsapp') {
+      window.open('https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    } else {
+      location.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Enquiry: ' + need_ + (org ? ' (' + org + ')' : '')) + '&body=' + encodeURIComponent(text);
+    }
+  });
+})();
+</script>
+</body>
+</html>
